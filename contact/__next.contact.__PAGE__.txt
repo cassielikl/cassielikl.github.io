@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[4640,["602","static/chunks/602-45eed3dc3874bc42.js","640","static/chunks/640-f80ca6df66bae4af.js","977","static/chunks/app/contact/page-d5ec40be5c5f8f91.js"],"PortfolioSidebar"]
+3:I[3863,[],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","main",null,{"className":"site-frame","children":[["$","$L2",null,{"active":"contact"}],["$","section",null,{"className":"content-page contact-page","children":[["$","p",null,{"className":"eyebrow","children":"CONTACT"}],["$","h2",null,{"children":"Let’s make something thoughtful."}],["$","p",null,{"className":"lead-copy","children":"I’m always glad to connect about product, design, research, and new ways of working."}],["$","a",null,{"className":"contact-email","href":"mailto:cassie226@outlook.com","children":"cassie226@outlook.com ↗"}],["$","p",null,{"className":"small-note","children":"LinkedIn and résumé links will be added next."}]]}]]}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"bhwiGwwQAJT2VuCOJGUwG"}
+5:null

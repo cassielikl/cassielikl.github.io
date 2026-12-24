@@ -1,0 +1,8 @@
+:HL["/_next/static/css/d72e2b3a3225d1f7.css","style"]
+:HL["/figma-batch2/tessera-hero.png","image"]
+:HL["/figma-sections/tessera/research-framework.png","image"]
+:HL["/figma-sections/tessera/shape-grammar.png","image"]
+:HL["/figma-sections/tessera/design-iterations.webp","image"]
+:HL["/figma-sections/tessera/final-assembly-a.webp","image"]
+:HL["/figma-sections/tessera/final-assembly-b.webp","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"tessera","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"bhwiGwwQAJT2VuCOJGUwG"}

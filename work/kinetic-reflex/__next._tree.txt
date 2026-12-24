@@ -1,0 +1,12 @@
+:HL["/_next/static/css/d72e2b3a3225d1f7.css","style"]
+:HL["/figma-batch2/kinetic-hero.png","image"]
+:HL["/figma-sections/kinetic/design-pattern-a.png","image"]
+:HL["/figma-sections/kinetic/design-pattern-b.png","image"]
+:HL["/figma-sections/kinetic/research-analysis.png","image"]
+:HL["/figma-sections/kinetic/material-experimentation.png","image"]
+:HL["/figma-sections/kinetic/prototype-layout.png","image"]
+:HL["/figma-sections/kinetic/inflation-testing-a.webp","image"]
+:HL["/figma-sections/kinetic/final-prototype-a.webp","image"]
+:HL["/figma-sections/kinetic/final-prototype-b.webp","image"]
+:HL["/figma-sections/kinetic/final-prototype-c.png","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"kinetic-reflex","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"bhwiGwwQAJT2VuCOJGUwG"}

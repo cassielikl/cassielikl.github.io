@@ -1,0 +1,11 @@
+:HL["/_next/static/css/d72e2b3a3225d1f7.css","style"]
+:HL["/figma-exact/cohere/hero.png","image"]
+:HL["/figma-exact/cohere/research-trends.png","image"]
+:HL["/figma-exact/cohere/opportunities.png","image"]
+:HL["/figma-exact/cohere/case-studies.png","image"]
+:HL["/figma-exact/cohere/persona.png","image"]
+:HL["/figma-exact/cohere/scenarios-a.png","image"]
+:HL["/figma-exact/cohere/scenarios-b.png","image"]
+:HL["/figma-exact/cohere/implementation.png","image"]
+:HL["/figma-exact/cohere/final-strategy.png","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"cohere","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"bhwiGwwQAJT2VuCOJGUwG"}

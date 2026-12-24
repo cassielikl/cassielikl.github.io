@@ -1,0 +1,8 @@
+:HL["/_next/static/css/d72e2b3a3225d1f7.css","style"]
+:HL["/playground/cabinet-base.webp","image"]
+:HL["/playground/illustrations-object.png","image"]
+:HL["/playground/paintings-object.png","image"]
+:HL["/playground/sculpture-object.png","image"]
+:HL["/playground/baking-object.png","image"]
+:HL["/playground/crochet-object.png","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"playground","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"bhwiGwwQAJT2VuCOJGUwG"}

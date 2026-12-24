@@ -1,0 +1,5 @@
+:HL["/_next/static/css/d72e2b3a3225d1f7.css","style"]
+:HL["/_next/static/css/43fc47dd2e78332c.css","style"]
+:HL["/wwe/asset-00.webp","image",{"fetchPriority":"high"}]
+:HL["/wwe/asset-01.webp","image",{"fetchPriority":"high"}]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"wwe-w-arcade","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"bhwiGwwQAJT2VuCOJGUwG"}

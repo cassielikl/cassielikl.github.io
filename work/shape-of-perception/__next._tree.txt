@@ -1,0 +1,13 @@
+:HL["/_next/static/css/d72e2b3a3225d1f7.css","style"]
+:HL["/figma-batch2/shape-hero.png","image"]
+:HL["/figma-sections/shape/research-framework.png","image"]
+:HL["/figma-sections/shape/gaze-analysis.png","image"]
+:HL["/figma-sections/shape/process-setup.png","image"]
+:HL["/figma-sections/shape/target-analysis.png","image"]
+:HL["/figma-sections/shape/collected-data.png","image"]
+:HL["/figma-sections/shape/processed-data.png","image"]
+:HL["/figma-sections/shape/robot-arm.png","image"]
+:HL["/figma-sections/shape/foam-test.webp","image"]
+:HL["/figma-sections/shape/final-design-a.png","image"]
+:HL["/figma-sections/shape/final-design-b.png","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"shape-of-perception","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"bhwiGwwQAJT2VuCOJGUwG"}

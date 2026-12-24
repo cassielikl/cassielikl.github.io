@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="700" viewBox="0 0 2400 700" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">Cassie's garden, organic vector study</title>
+  <desc id="description">A clean vector garden with varied grasses, leaves, buds, and sixteen differently sized and angled flowers on a transparent background.</desc>
+  <defs>
+    <g id="daisy-head" stroke="#303128" stroke-width="2.9" stroke-linejoin="round">
+      <path id="daisy-petal" d="M-6-11C-14-24-13-42-7-47C-1-52 8-44 9-34C10-25 6-17 5-10Z" fill="#FFF8DF"/>
+      <use href="#daisy-petal" transform="rotate(44)"/><use href="#daisy-petal" transform="rotate(91)"/><use href="#daisy-petal" transform="rotate(136)"/>
+      <use href="#daisy-petal" transform="rotate(181)"/><use href="#daisy-petal" transform="rotate(225)"/><use href="#daisy-petal" transform="rotate(269)"/><use href="#daisy-petal" transform="rotate(314)"/>
+      <circle r="13" fill="#F3C95C"/>
+      <path d="M-5-3C-3-6 2-7 5-5" stroke="#D69939" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <g id="coral-head" stroke="#303128" stroke-width="2.8" stroke-linejoin="round">
+      <path id="coral-petal" d="M-9-10C-17-17-17-31-9-37C-1-42 10-38 12-28C15-20 10-13 7-9Z" fill="#F39991"/>
+      <use href="#coral-petal" transform="rotate(71)"/><use href="#coral-petal" transform="rotate(145)"/>
+      <use href="#coral-petal" transform="rotate(214)"/><use href="#coral-petal" transform="rotate(288)"/>
+      <circle r="11" fill="#F8D674"/>
+    </g>
+    <g id="blue-head" stroke="#303128" stroke-width="2.7" stroke-linejoin="round">
+      <path id="blue-petal" d="M-7-9C-15-18-13-29-6-34C2-39 10-32 10-24C10-17 7-12 5-8Z" fill="#9BCDEA"/>
+      <use href="#blue-petal" transform="rotate(72)"/><use href="#blue-petal" transform="rotate(143)"/>
+      <use href="#blue-petal" transform="rotate(216)"/><use href="#blue-petal" transform="rotate(287)"/>
+      <circle r="10" fill="#FFDE91"/>
+    </g>
+    <g id="butter-head" stroke="#303128" stroke-width="2.8" stroke-linejoin="round">
+      <path id="butter-petal" d="M-8-9C-18-20-15-33-7-38C2-42 10-35 11-26C12-18 7-12 5-8Z" fill="#F8D976"/>
+      <use href="#butter-petal" transform="rotate(69)"/><use href="#butter-petal" transform="rotate(144)"/>
+      <use href="#butter-petal" transform="rotate(217)"/><use href="#butter-petal" transform="rotate(289)"/>
+      <circle r="11" fill="#F5C362"/>
+    </g>
+    <g id="sideways-bloom" stroke="#303128" stroke-width="2.7" stroke-linejoin="round">
+      <path d="M-27-6C-24-22-14-30-4-32C3-24 4-17 2-9C13-25 25-24 28-15C27-3 17 5 5 5C20 9 23 17 18 23C7 27-4 19-8 10C-15 18-27 17-31 8C-31 3-30-2-27-6Z" fill="#F6D77A"/>
+      <ellipse cx="-7" cy="-2" rx="10" ry="8" fill="#F6B95C"/>
+    </g>
+    <g id="grass-a" stroke="#303829" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-40 0C-52-16-60-40-58-57C-40-45-29-22-23-1Z" fill="#9EC979"/>
+      <path d="M-21 0C-25-37-21-74-11-96C-1-69-2-29-3 0Z" fill="#B3D47C"/>
+      <path d="M0 0C7-47 20-78 35-91C35-62 24-24 20 0Z" fill="#83BF75"/>
+      <path d="M17 0C37-31 54-38 64-38C52-18 42-8 34 0Z" fill="#B1CF75"/>
+    </g>
+    <g id="grass-b" stroke="#303829" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-32 0C-43-13-50-27-47-43C-30-34-22-17-15 0Z" fill="#A9D181"/>
+      <path d="M-14 0C-17-21-12-43-4-63C3-40 5-17 3 0Z" fill="#80BB72"/>
+      <path d="M4 0C15-23 27-35 42-39C38-21 26-6 19 0Z" fill="#B6D67E"/>
+    </g>
+    <g id="sprig" stroke="#303829" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 0C-3-32 1-61 9-84"/>
+      <path d="M4-52C-16-66-34-66-42-55C-29-40-12-37 3-42Z" fill="#96CA79"/>
+      <path d="M5-38C26-56 42-55 49-44C37-29 19-25 5-29Z" fill="#B8D682"/>
+      <path d="M8-74C14-89 24-96 35-95C34-82 25-73 9-67Z" fill="#83BF75"/>
+    </g>
+    <g id="bud" stroke="#303829" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0C-2-23 2-46 7-69"/>
+      <path d="M6-68C-4-82 1-99 14-100C25-88 21-74 8-66Z" fill="#D6D979"/>
+      <path d="M2-32C-13-42-24-39-28-33C-19-22-8-21 1-25Z" fill="#93C777"/>
+    </g>
+  </defs>
+
+  <!-- A clean, softly uneven grassy base rather than the fringed raster edge. -->
+  <g id="garden-base" stroke-linejoin="round">
+    <path d="M0 618C45 606 77 612 112 608C157 599 198 608 243 602C298 594 333 612 383 604C425 597 461 609 508 601C550 595 604 611 650 602C697 594 736 607 783 601C836 595 877 611 919 604C976 596 1011 610 1064 603C1111 597 1152 611 1196 604C1248 595 1295 610 1337 603C1391 595 1444 608 1494 600C1542 593 1582 610 1634 602C1680 595 1719 610 1767 603C1818 596 1858 609 1904 601C1953 596 1998 611 2043 604C2090 597 2135 609 2187 602C2240 594 2280 611 2329 604C2357 600 2380 606 2400 607V646C2350 641 2312 648 2265 640C2208 633 2165 649 2110 642C2053 636 1994 650 1938 641C1889 636 1832 648 1776 642C1722 635 1669 650 1610 640C1552 633 1497 648 1443 642C1388 635 1343 648 1288 640C1237 636 1185 650 1131 642C1077 635 1023 650 967 642C911 635 856 648 802 641C750 635 690 649 637 641C585 636 537 649 481 642C426 635 374 649 319 641C268 636 214 647 158 641C104 635 53 645 0 640Z" fill="#A2C877" stroke="#485235" stroke-width="2.5"/>
+    <path d="M0 624C121 616 209 625 301 619C413 611 505 625 598 618C719 611 802 624 906 617C1026 610 1115 626 1217 618C1328 611 1427 625 1528 617C1635 610 1741 624 1840 618C1942 611 2041 626 2140 618C2248 612 2331 622 2400 616" stroke="#6FAE68" stroke-width="12" stroke-linecap="round" opacity=".7"/>
+  </g>
+
+  <g id="grass-clumps">
+    <g id="grass-01" transform="translate(51 616) rotate(-7) scale(.67)"><use href="#grass-b"/></g>
+    <g id="grass-02" transform="translate(156 607) rotate(5) scale(.81)"><use href="#grass-a"/></g>
+    <g id="grass-03" transform="translate(252 609) rotate(-4) scale(.72)"><use href="#grass-b"/></g>
+    <g id="grass-04" transform="translate(350 609) rotate(8) scale(.86)"><use href="#grass-a"/></g>
+    <g id="grass-05" transform="translate(469 605) rotate(-8) scale(.71)"><use href="#grass-b"/></g>
+    <g id="grass-06" transform="translate(576 608) rotate(4) scale(.97)"><use href="#grass-a"/></g>
+    <g id="grass-07" transform="translate(702 608) rotate(-7) scale(.8)"><use href="#grass-b"/></g>
+    <g id="grass-08" transform="translate(811 606) rotate(6) scale(.93)"><use href="#grass-a"/></g>
+    <g id="grass-09" transform="translate(930 609) rotate(-4) scale(.68)"><use href="#grass-b"/></g>
+    <g id="grass-10" transform="translate(1041 607) rotate(8) scale(.84)"><use href="#grass-a"/></g>
+    <g id="grass-11" transform="translate(1149 610) rotate(-6) scale(.78)"><use href="#grass-b"/></g>
+    <g id="grass-12" transform="translate(1260 608) rotate(5) scale(.92)"><use href="#grass-a"/></g>
+    <g id="grass-13" transform="translate(1382 608) rotate(-9) scale(.81)"><use href="#grass-b"/></g>
+    <g id="grass-14" transform="translate(1502 606) rotate(8) scale(.88)"><use href="#grass-a"/></g>
+    <g id="grass-15" transform="translate(1624 610) rotate(-5) scale(.72)"><use href="#grass-b"/></g>
+    <g id="grass-16" transform="translate(1726 607) rotate(6) scale(.93)"><use href="#grass-a"/></g>
+    <g id="grass-17" transform="translate(1840 609) rotate(-6) scale(.8)"><use href="#grass-b"/></g>
+    <g id="grass-18" transform="translate(1960 607) rotate(9) scale(.88)"><use href="#grass-a"/></g>
+    <g id="grass-19" transform="translate(2078 609) rotate(-5) scale(.78)"><use href="#grass-b"/></g>
+    <g id="grass-20" transform="translate(2187 606) rotate(6) scale(.98)"><use href="#grass-a"/></g>
+    <g id="grass-21" transform="translate(2310 609) rotate(-8) scale(.83)"><use href="#grass-b"/></g>
+  </g>
+  <g id="leafy-sprigs">
+    <g transform="translate(296 608) rotate(-8) scale(.7)"><use href="#sprig"/></g>
+    <g transform="translate(515 605) rotate(9) scale(.85)"><use href="#sprig"/></g>
+    <g transform="translate(742 607) rotate(-12) scale(.78)"><use href="#sprig"/></g>
+    <g transform="translate(953 609) rotate(7) scale(.74)"><use href="#sprig"/></g>
+    <g transform="translate(1130 605) rotate(-9) scale(.94)"><use href="#sprig"/></g>
+    <g transform="translate(1367 607) rotate(12) scale(.84)"><use href="#sprig"/></g>
+    <g transform="translate(1574 608) rotate(-8) scale(.73)"><use href="#sprig"/></g>
+    <g transform="translate(1783 607) rotate(7) scale(.79)"><use href="#sprig"/></g>
+    <g transform="translate(2026 607) rotate(-10) scale(.89)"><use href="#sprig"/></g>
+    <g transform="translate(2274 607) rotate(10) scale(.87)"><use href="#sprig"/></g>
+  </g>
+
+  <!-- Flower groups are separate and named for future sway/bloom animation. -->
+  <g id="flower-01-blue-low" transform="translate(61 609)"><path d="M0 0C-2-40 4-70 0-100" stroke="#303829" stroke-width="3"/><use href="#blue-head" transform="translate(0 -105) rotate(-16) scale(.72)"/></g>
+  <g id="flower-02-cream-tall" transform="translate(169 609)"><path d="M0 0C-5-70 4-118 8-199" stroke="#303829" stroke-width="3.6"/><use href="#daisy-head" transform="translate(8 -208) rotate(9) scale(1.06)"/></g>
+  <g id="flower-03-coral-medium" transform="translate(322 609)"><path d="M0 0C3-56-9-86-5-130" stroke="#303829" stroke-width="3.2"/><use href="#coral-head" transform="translate(-5 -138) rotate(-12) scale(.88)"/></g>
+  <g id="flower-04-yellow-leaning" transform="translate(397 609)"><path d="M0 0C-3-48-5-73-23-95" stroke="#303829" stroke-width="3"/><use href="#sideways-bloom" transform="translate(-27 -102) rotate(-28) scale(.79)"/></g>
+  <g id="flower-05-cream-short" transform="translate(562 609)"><path d="M0 0C1-34-6-59-12-77" stroke="#303829" stroke-width="3"/><use href="#daisy-head" transform="translate(-12 -82) rotate(-9) scale(.7)"/></g>
+  <g id="flower-06-blue-small" transform="translate(820 609)"><path d="M0 0C-2-31 8-58 15-82" stroke="#303829" stroke-width="2.8"/><use href="#blue-head" transform="translate(16 -89) rotate(13) scale(.68)"/></g>
+  <g id="flower-07-cream-tall" transform="translate(962 609)"><path d="M0 0C5-80 1-137 10-186" stroke="#303829" stroke-width="3.6"/><use href="#daisy-head" transform="translate(10 -194) rotate(-5) scale(.97)"/></g>
+  <g id="flower-09-coral-leaning" transform="translate(1131 609)"><path d="M0 0C2-48 12-68 34-99" stroke="#303829" stroke-width="3"/><use href="#coral-head" transform="translate(38 -105) rotate(26) scale(.73)"/></g>
+  <g id="flower-10-blue-upright" transform="translate(1420 609)"><path d="M0 0C-3-44 1-81-10-120" stroke="#303829" stroke-width="3"/><use href="#blue-head" transform="translate(-11 -128) rotate(-15) scale(.82)"/></g>
+  <g id="flower-11-butter-medium" transform="translate(1538 609)"><path d="M0 0C-1-66-4-112 7-143" stroke="#303829" stroke-width="3.2"/><use href="#butter-head" transform="translate(8 -149) rotate(8) scale(.88)"/></g>
+  <g id="flower-12-cream-tiny" transform="translate(1688 609)"><path d="M0 0C-2-29 1-50 8-73" stroke="#303829" stroke-width="2.8"/><use href="#daisy-head" transform="translate(9 -80) rotate(-17) scale(.55)"/></g>
+  <g id="flower-13-coral-low" transform="translate(1797 609)"><path d="M0 0C4-28 9-49 2-68" stroke="#303829" stroke-width="2.8"/><use href="#coral-head" transform="translate(0 -76) rotate(17) scale(.58)"/></g>
+  <g id="flower-14-blue-tiny" transform="translate(1930 609)"><path d="M0 0C-1-27-5-44-12-65" stroke="#303829" stroke-width="2.6"/><use href="#blue-head" transform="translate(-14 -71) rotate(-20) scale(.54)"/></g>
+  <g id="flower-15-cream-medium" transform="translate(2083 609)"><path d="M0 0C-4-51-7-90-19-111" stroke="#303829" stroke-width="3.2"/><use href="#daisy-head" transform="translate(-22 -120) rotate(-15) scale(.8)"/></g>
+  <g id="flower-16-yellow-sideways" transform="translate(2221 609)"><path d="M0 0C1-72 12-124 34-173" stroke="#303829" stroke-width="3.6"/><use href="#sideways-bloom" transform="translate(39 -181) rotate(-31) scale(1.05)"/></g>
+  <g id="flower-17-coral-right" transform="translate(2370 609)"><path d="M0 0C0-37-7-66-19-85" stroke="#303829" stroke-width="3"/><use href="#coral-head" transform="translate(-20 -92) rotate(21) scale(.82)"/></g>
+
+  <g id="unopened-buds">
+    <g transform="translate(648 608) rotate(4) scale(.73)"><use href="#bud"/></g>
+    <g transform="translate(1266 607) rotate(-6) scale(.84)"><use href="#bud"/></g>
+    <g transform="translate(1870 607) rotate(12) scale(.7)"><use href="#bud"/></g>
+  </g>
+</svg>
