@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="95" height="68" viewBox="0 0 95 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Vector 400">
+<path d="M48.3636 68V7.499C40.0727 -0.798276 20.7273 -0.567795 12.0909 0.584605V7.499V57.6284C19.5758 57.0522 37.3091 58.3199 48.3636 68Z" fill="#FAD500"/>
+<path d="M0 7.499V68H48.3636C37.3091 58.3199 19.5758 57.0522 12.0909 57.6284V7.499H0Z" fill="#FEB700"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M48.3636 7.499V68C55.2727 56.937 74.5606 56.476 83.3409 57.6284V7.499V0.584605C76.2879 -0.56776 59.4182 -0.798192 48.3636 7.499Z" fill="#FAD500"/>
+<path d="M48.3636 68H95V7.499H83.3409V57.6284C74.5606 56.476 55.2727 56.937 48.3636 68Z" fill="#FEB700"/>
+</g>
+</svg>

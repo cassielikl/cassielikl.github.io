@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gen-Motif · Pattern studio</title>
+<link rel="stylesheet" href="style.css"><script src="studio.js" defer></script></head>
+<body>
+<header><a href="/work/gen-motif/">← Gen-Motif</a><span>Pattern studio</span><a href="https://huggingface.co/spaces/cassieli226/Gen_Motif" target="_blank" rel="noopener noreferrer">Original app ↗</a></header>
+<main>
+<section class="options">
+<h1>Gen-Motif</h1>
+<p>Compose a repeating pattern from 25 of our ceramic motifs. Select a fragment, then tap or drag it onto the pattern.</p>
+<div class="line"><h2>Motif library</h2><button class="text" id="shuffle">Shuffle</button></div>
+<div class="library" id="library" aria-label="Motif library"></div>
+<div class="line"><label for="count">Motifs in tile</label><output id="total" for="count">5</output></div>
+<input type="range" id="count" min="1" max="12" value="5">
+<div class="line"><label for="repeat">Repetitions</label><output id="times" for="repeat">3</output></div>
+<input type="range" id="repeat" min="1" max="6" value="3">
+<div class="line"><label for="layout">Layout</label><select id="layout"><option value="mirror">Mirrored</option><option value="grid">Grid</option><option value="drop">Half-drop</option></select></div>
+<div class="line"><label for="ink">Ink</label><input type="color" id="ink" value="#173b7a"><label for="paper">Paper</label><input type="color" id="paper" value="#fcfaf4"></div>
+<button id="new">Generate pattern</button>
+</section>
+<section class="result">
+<div class="line"><h2>Live preview</h2><button class="text" id="reset">Reset</button></div>
+<canvas id="preview" width="1536" height="1536" role="img" aria-label="Repeating ceramic pattern"></canvas>
+<div class="line"><span id="message" role="status">Loading motifs…</span><button id="download">Save PNG</button><button id="svg">Save SVG</button></div>
+</section>
+</main></body></html>

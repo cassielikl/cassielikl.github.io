@@ -1,0 +1,51 @@
+{
+  "repository": "https://github.com/marymanruzhang/after-dark-nyc-data.git",
+  "commit": "75dca1463076c8b8c2d4f13c7eb7c4fd0ee10b33",
+  "drop": "Drop 14: timeline markers, exact vs approximate dates anchored on 2013/2025, timeline mock-up, dates doc",
+  "cards": [
+    {
+      "areaId": "36081055400",
+      "geographicUnit": "2020 census tract",
+      "tract": "Tract 554, Queens",
+      "displayLabel": "Tract 554 (Queens Village area)",
+      "borough": "Queens",
+      "neighborhoodContext": "Queens Village",
+      "measurement": null,
+      "measurementState": "pending",
+      "note": "Neighborhood is a label only; values apply to the census tract."
+    },
+    {
+      "areaId": "36061000100",
+      "geographicUnit": "2020 census tract",
+      "tract": "Tract 1, Manhattan",
+      "displayLabel": "Tract 1 (The Battery-Governors Island-Ellis Island-Liberty Island area)",
+      "borough": "Manhattan",
+      "neighborhoodContext": "The Battery-Governors Island-Ellis Island-Liberty Island",
+      "measurement": null,
+      "measurementState": "pending",
+      "note": "Neighborhood is a label only; values apply to the census tract."
+    },
+    {
+      "areaId": "36061002201",
+      "geographicUnit": "2020 census tract",
+      "tract": "Tract 22.01, Manhattan",
+      "displayLabel": "Tract 22.01 (Lower East Side area)",
+      "borough": "Manhattan",
+      "neighborhoodContext": "Lower East Side",
+      "measurement": null,
+      "measurementState": "pending",
+      "note": "Neighborhood is a label only; values apply to the census tract."
+    },
+    {
+      "areaId": "36061002602",
+      "geographicUnit": "2020 census tract",
+      "tract": "Tract 26.02, Manhattan",
+      "displayLabel": "Tract 26.02 (East Village area)",
+      "borough": "Manhattan",
+      "neighborhoodContext": "East Village",
+      "measurement": null,
+      "measurementState": "pending",
+      "note": "Neighborhood is a label only; values apply to the census tract."
+    }
+  ]
+}

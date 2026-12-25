@@ -1,0 +1,5 @@
+:HL["/_next/static/css/c82bc0649c518e8c.css","style"]
+:HL["/_next/static/css/5cde674cac468411.css","style"]
+:HL["/pixel/img-17.webp","image",{"fetchPriority":"high"}]
+:HL["/pixel/img-6.webp","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"google-pixel","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"UmPjfMrCOCFO5hlisRXmW"}

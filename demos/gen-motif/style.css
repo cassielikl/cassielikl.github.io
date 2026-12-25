@@ -1,0 +1,19 @@
+@font-face{font-family:Inter;src:url('/fonts/inter-400.ttf')}@font-face{font-family:Lora;src:url('/fonts/lora-400.ttf')}
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#142e52;font:15px/1.5 Inter,sans-serif}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:20px 4vw;border-bottom:1px solid #d1d5db;font-size:14px}header span{text-transform:uppercase;letter-spacing:.14em;font-size:11px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+main{max-width:1230px;padding:36px 4vw;margin:auto;display:grid;grid-template-columns:minmax(285px,340px) minmax(0,1fr);gap:5vw}
+h1,h2,p{margin:0}h1{font:400 44px Lora,serif;letter-spacing:-.04em}p{color:#526278;margin:10px 0 18px}
+h2{font:400 20px Lora,serif}.line{min-height:38px}.library{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:9px 0 14px}
+button,select,input{font:inherit;cursor:pointer;accent-color:#173b7a}
+button,select{padding:9px 15px;border-radius:50px;background:white;border:1px solid #c2c9d2;color:inherit;font-size:14px}
+button:hover{border-color:#173b7a}button.text{padding:4px;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px}
+.library button{border:2px solid transparent;display:block;padding:3px;border-radius:7px}
+.library button[aria-pressed=true],.library button:hover{border-color:#16397e}
+.library canvas{display:block;width:100%;aspect-ratio:1}
+input[type=range]{margin:0 0 6px;width:100%}input[type=color]{border:0;padding:0;background:none;width:44px}
+#new,#download{background:#173b7a;color:white;border-color:#173b7a}#new{width:100%;margin-top:14px;padding:13px}
+.result{align-self:start;position:sticky;top:12px}
+#preview{width:100%;aspect-ratio:1;display:block;margin:12px 0 18px;cursor:crosshair;outline:1px solid #0001}
+#message{font-size:12px;color:#526278;margin-right:auto;flex:1}
+@media(max-width:730px){main{grid-template-columns:1fr;padding:18px;gap:12px}.result{grid-row:1;position:static}header span{display:none}#preview{max-width:52vh;margin:8px auto 12px}h1{font-size:32px}.library{grid-template-columns:repeat(5,1fr)}.result button{font-size:13px;padding:7px 10px}.result .line{gap:6px}}

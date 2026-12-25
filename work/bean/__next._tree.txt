@@ -1,4 +1,4 @@
-:HL["/_next/static/css/d72e2b3a3225d1f7.css","style"]
+:HL["/_next/static/css/c82bc0649c518e8c.css","style"]
 :HL["/_next/static/css/f43cfccf123ef4cb.css","style"]
 :HL["/bean/imgScreenshot20260712At2151501.png","image"]
 :HL["/bean/imgGroup451.svg","image"]
@@ -19,4 +19,4 @@
 :HL["/bean/habit-tracker.svg","image"]
 :HL["/bean/photo-album.svg","image"]
 :HL["/bean/imgVector1282.svg","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"bean","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"bhwiGwwQAJT2VuCOJGUwG"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"bean","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"UmPjfMrCOCFO5hlisRXmW"}

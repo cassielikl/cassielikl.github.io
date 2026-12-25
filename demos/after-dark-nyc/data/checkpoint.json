@@ -1,0 +1,775 @@
+{
+  "metadata": {
+    "title": "Illustrative NYC prototype",
+    "status": "sample",
+    "years": [
+      "2015",
+      "2025"
+    ],
+    "source": "Invented demonstration cells and values. Not real census geography or satellite measurements.",
+    "notes": "All cells, dates and values are illustrative. Import a partner checkpoint to replace them.",
+    "periods": {
+      "ntl": "Illustrative 2015 / 2025",
+      "pop_density": "Illustrative only",
+      "green_cover": "Illustrative only"
+    },
+    "comparableAcrossYears": true
+  },
+  "geojson": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "geoid": "sample-0",
+          "name": "Demo area 01",
+          "borough": "Illustrative cell",
+          "observations": {
+            "2015": {
+              "ntl": 8,
+              "pop_density": 10000,
+              "green_cover": 5
+            },
+            "2025": {
+              "ntl": 19,
+              "pop_density": 10000,
+              "green_cover": 5
+            }
+          }
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -74.018,
+                40.704
+              ],
+              [
+                -74.008,
+                40.704
+              ],
+              [
+                -74.003,
+                40.714
+              ],
+              [
+                -74.013,
+                40.714
+              ],
+              [
+                -74.018,
+                40.704
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "geoid": "sample-1",
+          "name": "Demo area 02",
+          "borough": "Illustrative cell",
+          "observations": {
+            "2015": {
+              "ntl": 25,
+              "pop_density": 17919,
+              "green_cover": 12
+            },
+            "2025": {
+              "ntl": 36,
+              "pop_density": 17919,
+              "green_cover": 12
+            }
+          }
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -74.009,
+                40.72
+              ],
+              [
+                -73.999,
+                40.72
+              ],
+              [
+                -73.994,
+                40.73
+              ],
+              [
+                -74.004,
+                40.73
+              ],
+              [
+                -74.009,
+                40.72
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "geoid": "sample-2",
+          "name": "Demo area 03",
+          "borough": "Illustrative cell",
+          "observations": {
+            "2015": {
+              "ntl": 42,
+              "pop_density": 25838,
+              "green_cover": 19
+            },
+            "2025": {
+              "ntl": 53,
+              "pop_density": 25838,
+              "green_cover": 19
+            }
+          }
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -73.996,
+                40.739000000000004
+              ],
+              [
+                -73.98599999999999,
+                40.739000000000004
+              ],
+              [
+                -73.981,
+                40.749
+              ],
+              [
+                -73.991,
+                40.749
+              ],
+              [
+                -73.996,
+                40.739000000000004
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "geoid": "sample-3",
+          "name": "Demo area 04",
+          "borough": "Illustrative cell",
+          "observations": {
+            "2015": {
+              "ntl": 59,
+              "pop_density": 33757,
+              "green_cover": 26
+            },
+            "2025": {
+              "ntl": 70,
+              "pop_density": 33757,
+              "green_cover": 26
+            }
+          }
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -73.986,
+                40.755
+              ],
+              [
+                -73.976,
+                40.755
+              ],
+              [
+                -73.971,
+                40.765
+              ],
+              [
+                -73.98100000000001,
+                40.765
+              ],
+              [
+                -73.986,
+                40.755
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "geoid": "sample-4",
+          "name": "Demo area 05",
+          "borough": "Illustrative cell",
+          "observations": {
+            "2015": {
+              "ntl": 76,
+              "pop_density": 11676,
+              "green_cover": 33
+            },
+            "2025": {
+              "ntl": 17,
+              "pop_density": 11676,
+              "green_cover": 33
+            }
+          }
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -73.973,
+                40.775000000000006
+              ],
+              [
+                -73.963,
+                40.775000000000006
+              ],
+              [
+                -73.958,
+                40.785000000000004
+              ],
+              [
+                -73.968,
+                40.785000000000004
+              ],
+              [
+                -73.973,
+                40.775000000000006
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "geoid": "sample-5",
+          "name": "Demo area 06",
+          "borough": "Illustrative cell",
+          "observations": {
+            "2015": {
+              "ntl": 23,
+              "pop_density": 19595,
+              "green_cover": 40
+            },
+            "2025": {
+              "ntl": 34,
+              "pop_density": 19595,
+              "green_cover": 40
+            }
+          }
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -73.957,
+                40.794000000000004
+              ],
+              [
+                -73.94699999999999,
+                40.794000000000004
+              ],
+              [
+                -73.942,
+                40.804
+              ],
+              [
+                -73.952,
+                40.804
+              ],
+              [
+                -73.957,
+                40.794000000000004
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "geoid": "sample-6",
+          "name": "Demo area 07",
+          "borough": "Illustrative cell",
+          "observations": {
+            "2015": {
+              "ntl": 40,
+              "pop_density": 27514,
+              "green_cover": 47
+            },
+            "2025": {
+              "ntl": 51,
+              "pop_density": 27514,
+              "green_cover": 47
+            }
+          }
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -73.94,
+                40.816
+              ],
+              [
+                -73.92999999999999,
+                40.816
+              ],
+              [
+                -73.925,
+                40.826
+              ],
+              [
+                -73.935,
+                40.826
+              ],
+              [
+                -73.94,
+                40.816
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "geoid": "sample-7",
+          "name": "Demo area 08",
+          "borough": "Illustrative cell",
+          "observations": {
+            "2015": {
+              "ntl": 57,
+              "pop_density": 35433,
+              "green_cover": 54
+            },
+            "2025": {
+              "ntl": 68,
+              "pop_density": 35433,
+              "green_cover": 54
+            }
+          }
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -73.916,
+                40.831
+              ],
+              [
+                -73.90599999999999,
+                40.831
+              ],
+              [
+                -73.901,
+                40.841
+              ],
+              [
+                -73.911,
+                40.841
+              ],
+              [
+                -73.916,
+                40.831
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "geoid": "sample-8",
+          "name": "Demo area 09",
+          "borough": "Illustrative cell",
+          "observations": {
+            "2015": {
+              "ntl": 74,
+              "pop_density": 13352,
+              "green_cover": 61
+            },
+            "2025": {
+              "ntl": 15,
+              "pop_density": 13352,
+              "green_cover": 61
+            }
+          }
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -73.951,
+                40.713
+              ],
+              [
+                -73.94099999999999,
+                40.713
+              ],
+              [
+                -73.93599999999999,
+                40.723
+              ],
+              [
+                -73.946,
+                40.723
+              ],
+              [
+                -73.951,
+                40.713
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "geoid": "sample-9",
+          "name": "Demo area 10",
+          "borough": "Illustrative cell",
+          "observations": {
+            "2015": {
+              "ntl": 21,
+              "pop_density": 21271,
+              "green_cover": 68
+            },
+            "2025": {
+              "ntl": 32,
+              "pop_density": 21271,
+              "green_cover": 68
+            }
+          }
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -73.975,
+                40.689
+              ],
+              [
+                -73.96499999999999,
+                40.689
+              ],
+              [
+                -73.96,
+                40.699
+              ],
+              [
+                -73.97,
+                40.699
+              ],
+              [
+                -73.975,
+                40.689
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "geoid": "sample-10",
+          "name": "Demo area 11",
+          "borough": "Illustrative cell",
+          "observations": {
+            "2015": {
+              "ntl": 38,
+              "pop_density": 29190,
+              "green_cover": 5
+            },
+            "2025": {
+              "ntl": 49,
+              "pop_density": 29190,
+              "green_cover": 5
+            }
+          }
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -73.959,
+                40.67
+              ],
+              [
+                -73.949,
+                40.67
+              ],
+              [
+                -73.944,
+                40.68
+              ],
+              [
+                -73.95400000000001,
+                40.68
+              ],
+              [
+                -73.959,
+                40.67
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "geoid": "sample-11",
+          "name": "Demo area 12",
+          "borough": "Illustrative cell",
+          "observations": {
+            "2015": {
+              "ntl": 55,
+              "pop_density": 37109,
+              "green_cover": 12
+            },
+            "2025": {
+              "ntl": 66,
+              "pop_density": 37109,
+              "green_cover": 12
+            }
+          }
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -73.931,
+                40.691
+              ],
+              [
+                -73.92099999999999,
+                40.691
+              ],
+              [
+                -73.916,
+                40.701
+              ],
+              [
+                -73.926,
+                40.701
+              ],
+              [
+                -73.931,
+                40.691
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "geoid": "sample-12",
+          "name": "Demo area 13",
+          "borough": "Illustrative cell",
+          "observations": {
+            "2015": {
+              "ntl": 72,
+              "pop_density": 15028,
+              "green_cover": 19
+            },
+            "2025": {
+              "ntl": 13,
+              "pop_density": 15028,
+              "green_cover": 19
+            }
+          }
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -73.92,
+                40.748000000000005
+              ],
+              [
+                -73.91,
+                40.748000000000005
+              ],
+              [
+                -73.905,
+                40.758
+              ],
+              [
+                -73.915,
+                40.758
+              ],
+              [
+                -73.92,
+                40.748000000000005
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "geoid": "sample-13",
+          "name": "Demo area 14",
+          "borough": "Illustrative cell",
+          "observations": {
+            "2015": {
+              "ntl": 19,
+              "pop_density": 22947,
+              "green_cover": 26
+            },
+            "2025": {
+              "ntl": 30,
+              "pop_density": 22947,
+              "green_cover": 26
+            }
+          }
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -73.892,
+                40.761
+              ],
+              [
+                -73.88199999999999,
+                40.761
+              ],
+              [
+                -73.877,
+                40.771
+              ],
+              [
+                -73.887,
+                40.771
+              ],
+              [
+                -73.892,
+                40.761
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "geoid": "sample-14",
+          "name": "Demo area 15",
+          "borough": "Illustrative cell",
+          "observations": {
+            "2015": {
+              "ntl": 36,
+              "pop_density": 30866,
+              "green_cover": 33
+            },
+            "2025": {
+              "ntl": 47,
+              "pop_density": 30866,
+              "green_cover": 33
+            }
+          }
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -73.866,
+                40.74
+              ],
+              [
+                -73.856,
+                40.74
+              ],
+              [
+                -73.851,
+                40.75
+              ],
+              [
+                -73.861,
+                40.75
+              ],
+              [
+                -73.866,
+                40.74
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "geoid": "sample-15",
+          "name": "Demo area 16",
+          "borough": "Illustrative cell",
+          "observations": {
+            "2015": {
+              "ntl": 53,
+              "pop_density": 38785,
+              "green_cover": 40
+            },
+            "2025": {
+              "ntl": 64,
+              "pop_density": 38785,
+              "green_cover": 40
+            }
+          }
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -74.096,
+                40.618
+              ],
+              [
+                -74.086,
+                40.618
+              ],
+              [
+                -74.081,
+                40.628
+              ],
+              [
+                -74.09100000000001,
+                40.628
+              ],
+              [
+                -74.096,
+                40.618
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

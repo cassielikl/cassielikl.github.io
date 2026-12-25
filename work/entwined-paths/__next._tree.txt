@@ -1,4 +1,4 @@
-:HL["/_next/static/css/d72e2b3a3225d1f7.css","style"]
+:HL["/_next/static/css/c82bc0649c518e8c.css","style"]
 :HL["/figma-batch2/entwined-hero.png","image"]
 :HL["/figma-sections/entwined/inspiration.png","image"]
 :HL["/figma-sections/entwined/logic-flow.png","image"]
@@ -10,4 +10,4 @@
 :HL["/figma-sections/entwined/model-making.png","image"]
 :HL["/figma-sections/entwined/final-a.webp","image"]
 :HL["/figma-sections/entwined/final-b.webp","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"entwined-paths","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"bhwiGwwQAJT2VuCOJGUwG"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"entwined-paths","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"UmPjfMrCOCFO5hlisRXmW"}

@@ -1,0 +1,733 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "nyc-vnp46a2-ntl",
+  "status": "verified",
+  "title": "New York City nighttime light, NASA Black Marble",
+  "bounds": [
+    -74.26,
+    40.49,
+    -73.69,
+    40.92
+  ],
+  "units": "nW/cm²/sr",
+  "metric": "Median nighttime radiance, April–October (VNP46A2 DNB_BRDF_Corrected_NTL, high-quality observations only)",
+  "resolution": "15 arc-seconds (about 500 m)",
+  "source": {
+    "name": "NASA Black Marble VNP46A2, Collection 2, via Google Earth Engine",
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "attribution": "NASA Black Marble / LAADS DAAC",
+    "license": "NASA open data, no restrictions on use"
+  },
+  "processing": {
+    "version": "1.0",
+    "description": "Daily VNP46A2 observations (DNB_BRDF_Corrected_NTL), April 1 to October 31 of each year, masked to Mandatory_Quality_Flag 0–1, median composite. Tract value = area-weighted mean of the composite. Images are stretched linearly 0–180, the 2025 tract 99th percentile; brighter areas display at the top color.",
+    "comparableAcrossYears": true,
+    "limitations": [
+      "Each pixel is about 500 m, larger than many Manhattan tracts; tract values are smoothed.",
+      "Light spills about one pixel (~500 m) beyond bright areas, including onto rivers and into neighboring tracts.",
+      "Measures upward light seen from orbit, not light inside homes or at street level.",
+      "The VIIRS sensor is less sensitive to blue-rich LED light. NYC converted about 250,000 streetlights to LED between 2013 and 2017, so some measured dimming may reflect the sensor, not less light.",
+      "Overpass is around 1:30 AM local time; light that is off by then is not measured."
+    ]
+  },
+  "scale": {
+    "min": 0,
+    "max": 180,
+    "colors": [
+      "#0b1026",
+      "#3b2a5a",
+      "#b5651d",
+      "#f2a541",
+      "#fff3c4"
+    ]
+  },
+  "observations": [
+    {
+      "year": 2013,
+      "period": "April–October 2013",
+      "status": "verified",
+      "asset": {
+        "kind": "image",
+        "url": "/demos/after-dark-nyc/data/real/light_2013.png",
+        "coordinates": [
+          [
+            -74.26,
+            40.92
+          ],
+          [
+            -73.69,
+            40.92
+          ],
+          [
+            -73.69,
+            40.49
+          ],
+          [
+            -74.26,
+            40.49
+          ]
+        ]
+      }
+    },
+    {
+      "year": 2014,
+      "period": "April–October 2014",
+      "status": "verified",
+      "asset": {
+        "kind": "image",
+        "url": "/demos/after-dark-nyc/data/real/light_2014.png",
+        "coordinates": [
+          [
+            -74.26,
+            40.92
+          ],
+          [
+            -73.69,
+            40.92
+          ],
+          [
+            -73.69,
+            40.49
+          ],
+          [
+            -74.26,
+            40.49
+          ]
+        ]
+      }
+    },
+    {
+      "year": 2015,
+      "period": "April–October 2015",
+      "status": "verified",
+      "asset": {
+        "kind": "image",
+        "url": "/demos/after-dark-nyc/data/real/light_2015.png",
+        "coordinates": [
+          [
+            -74.26,
+            40.92
+          ],
+          [
+            -73.69,
+            40.92
+          ],
+          [
+            -73.69,
+            40.49
+          ],
+          [
+            -74.26,
+            40.49
+          ]
+        ]
+      }
+    },
+    {
+      "year": 2016,
+      "period": "April–October 2016",
+      "status": "verified",
+      "asset": {
+        "kind": "image",
+        "url": "/demos/after-dark-nyc/data/real/light_2016.png",
+        "coordinates": [
+          [
+            -74.26,
+            40.92
+          ],
+          [
+            -73.69,
+            40.92
+          ],
+          [
+            -73.69,
+            40.49
+          ],
+          [
+            -74.26,
+            40.49
+          ]
+        ]
+      }
+    },
+    {
+      "year": 2017,
+      "period": "April–October 2017",
+      "status": "verified",
+      "asset": {
+        "kind": "image",
+        "url": "/demos/after-dark-nyc/data/real/light_2017.png",
+        "coordinates": [
+          [
+            -74.26,
+            40.92
+          ],
+          [
+            -73.69,
+            40.92
+          ],
+          [
+            -73.69,
+            40.49
+          ],
+          [
+            -74.26,
+            40.49
+          ]
+        ]
+      }
+    },
+    {
+      "year": 2018,
+      "period": "April–October 2018",
+      "status": "verified",
+      "asset": {
+        "kind": "image",
+        "url": "/demos/after-dark-nyc/data/real/light_2018.png",
+        "coordinates": [
+          [
+            -74.26,
+            40.92
+          ],
+          [
+            -73.69,
+            40.92
+          ],
+          [
+            -73.69,
+            40.49
+          ],
+          [
+            -74.26,
+            40.49
+          ]
+        ]
+      }
+    },
+    {
+      "year": 2019,
+      "period": "April–October 2019",
+      "status": "verified",
+      "asset": {
+        "kind": "image",
+        "url": "/demos/after-dark-nyc/data/real/light_2019.png",
+        "coordinates": [
+          [
+            -74.26,
+            40.92
+          ],
+          [
+            -73.69,
+            40.92
+          ],
+          [
+            -73.69,
+            40.49
+          ],
+          [
+            -74.26,
+            40.49
+          ]
+        ]
+      }
+    },
+    {
+      "year": 2020,
+      "period": "April–October 2020",
+      "status": "verified",
+      "asset": {
+        "kind": "image",
+        "url": "/demos/after-dark-nyc/data/real/light_2020.png",
+        "coordinates": [
+          [
+            -74.26,
+            40.92
+          ],
+          [
+            -73.69,
+            40.92
+          ],
+          [
+            -73.69,
+            40.49
+          ],
+          [
+            -74.26,
+            40.49
+          ]
+        ]
+      }
+    },
+    {
+      "year": 2021,
+      "period": "April–October 2021",
+      "status": "verified",
+      "asset": {
+        "kind": "image",
+        "url": "/demos/after-dark-nyc/data/real/light_2021.png",
+        "coordinates": [
+          [
+            -74.26,
+            40.92
+          ],
+          [
+            -73.69,
+            40.92
+          ],
+          [
+            -73.69,
+            40.49
+          ],
+          [
+            -74.26,
+            40.49
+          ]
+        ]
+      }
+    },
+    {
+      "year": 2022,
+      "period": "April–October 2022",
+      "status": "verified",
+      "asset": {
+        "kind": "image",
+        "url": "/demos/after-dark-nyc/data/real/light_2022.png",
+        "coordinates": [
+          [
+            -74.26,
+            40.92
+          ],
+          [
+            -73.69,
+            40.92
+          ],
+          [
+            -73.69,
+            40.49
+          ],
+          [
+            -74.26,
+            40.49
+          ]
+        ]
+      }
+    },
+    {
+      "year": 2023,
+      "period": "April–October 2023",
+      "status": "verified",
+      "asset": {
+        "kind": "image",
+        "url": "/demos/after-dark-nyc/data/real/light_2023.png",
+        "coordinates": [
+          [
+            -74.26,
+            40.92
+          ],
+          [
+            -73.69,
+            40.92
+          ],
+          [
+            -73.69,
+            40.49
+          ],
+          [
+            -74.26,
+            40.49
+          ]
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "period": "April–October 2024",
+      "status": "verified",
+      "asset": {
+        "kind": "image",
+        "url": "/demos/after-dark-nyc/data/real/light_2024.png",
+        "coordinates": [
+          [
+            -74.26,
+            40.92
+          ],
+          [
+            -73.69,
+            40.92
+          ],
+          [
+            -73.69,
+            40.49
+          ],
+          [
+            -74.26,
+            40.49
+          ]
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "period": "April–October 2025",
+      "status": "verified",
+      "asset": {
+        "kind": "image",
+        "url": "/demos/after-dark-nyc/data/real/light_2025.png",
+        "coordinates": [
+          [
+            -74.26,
+            40.92
+          ],
+          [
+            -73.69,
+            40.92
+          ],
+          [
+            -73.69,
+            40.49
+          ],
+          [
+            -74.26,
+            40.49
+          ]
+        ]
+      }
+    }
+  ],
+  "areasUrl": "/demos/after-dark-nyc/data/real/areas.geojson",
+  "measurementsUrl": "/demos/after-dark-nyc/data/real/measurements.json",
+  "overlays": [
+    {
+      "id": "population",
+      "title": "Population density, 2020 Census",
+      "url": "/demos/after-dark-nyc/data/real/population.geojson",
+      "status": "verified",
+      "referencePeriod": "2020 Census (April 1, 2020)",
+      "sourceUrl": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Census_2020_DHC_Total_Population/FeatureServer/3",
+      "metric": "Residents per square kilometer of tract land area (property popDensityKm2); total residents in property population",
+      "units": "people/km²",
+      "limitations": [
+        "Counts where people live (resident population), not where they work or spend the night.",
+        "2020 Census, compared with 2025 light; population has changed since.",
+        "Overlap only: shows where people and measured light share the same tracts, not how much light reaches anyone."
+      ]
+    },
+    {
+      "id": "green_cover",
+      "title": "Green cover by tract (ESA WorldCover 2021)",
+      "url": "/demos/after-dark-nyc/data/real/green_cover.geojson",
+      "status": "verified",
+      "referencePeriod": "2021",
+      "sourceUrl": "https://developers.google.com/earth-engine/datasets/catalog/ESA_WorldCover_v200",
+      "metric": "Share of tract area classed as trees, shrubs, grass or wetland at 10 m (property greenPct); trees only in treePct",
+      "units": "% of tract area",
+      "limitations": [
+        "10 m satellite land cover; street trees and backyards count, small features can be misclassified.",
+        "2021 land cover compared with 2025 light.",
+        "Green cover is habitat context, not a count of wildlife or evidence of harm."
+      ]
+    },
+    {
+      "id": "parks",
+      "title": "NYC Parks properties (1 acre or more)",
+      "url": "/demos/after-dark-nyc/data/real/parks.geojson",
+      "status": "verified",
+      "referencePeriod": "Current NYC Parks inventory, downloaded November 14, 2026",
+      "sourceUrl": "https://data.cityofnewyork.us/Recreation/Parks-Properties/enfh-gkve",
+      "metric": "Park outlines with name, acres, type, borough",
+      "units": "acres",
+      "limitations": [
+        "Parks under 1 acre are omitted for readability.",
+        "Boundaries are property lines, not habitat quality."
+      ]
+    },
+    {
+      "id": "change_hotspots",
+      "title": "Hot spots of change in nighttime light, 2013–2025",
+      "url": "/demos/after-dark-nyc/data/real/change_hotspots.geojson",
+      "status": "verified",
+      "referencePeriod": "April–October 2013 vs April–October 2025",
+      "sourceUrl": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+      "metric": "Getis-Ord Gi* on tract percent change (8 nearest tracts); property hotspot uses ArcGIS Pro class names, giZ is the z-score",
+      "units": "z-score",
+      "limitations": [
+        "Shows where change clusters statistically, not why it happened.",
+        "Cold spots may partly reflect the sensor under-detecting LED streetlights."
+      ]
+    },
+    {
+      "id": "light_trend",
+      "title": "Light trend 2013–2025 (Sen's slope, Mann-Kendall)",
+      "url": "/demos/after-dark-nyc/data/real/tract_analysis.geojson",
+      "status": "verified",
+      "referencePeriod": "Annual April–October composites, 2013–2025",
+      "sourceUrl": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+      "metric": "trendPctPerYear = Sen's slope as % of 2013–2015 level per year; trend = Increasing / Decreasing / No significant trend (Mann-Kendall p < 0.05); light = 13 yearly values",
+      "units": "% per year",
+      "limitations": [
+        "13 annual points; 2020 includes pandemic effects.",
+        "Sensor under-detects LED light; LED conversion peaked 2013–2017."
+      ]
+    },
+    {
+      "id": "emerging_hotspots",
+      "title": "Emerging hot spots of nighttime light, 2013–2025",
+      "url": "/demos/after-dark-nyc/data/real/tract_analysis.geojson",
+      "status": "verified",
+      "referencePeriod": "Annual April–October composites, 2013–2025",
+      "sourceUrl": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+      "metric": "emergingHotSpot = ArcGIS Pro Emerging Hot Spot categories from yearly Gi* (8 nearest tracts) and Mann-Kendall on z-scores",
+      "units": "category",
+      "limitations": [
+        "Statistical pattern in space and time, not a cause."
+      ]
+    },
+    {
+      "id": "equity",
+      "title": "Income, poverty and light",
+      "url": "/demos/after-dark-nyc/data/real/tract_analysis.geojson",
+      "status": "verified",
+      "referencePeriod": "ACS 2020–2024 (income, poverty) vs ACS 2010–2014; light 2013 vs 2025",
+      "sourceUrl": "https://P3ePLMYs2RVChkJx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Median_Household_Income_View_Boundaries/FeatureServer",
+      "metric": "medianIncome, incomeQuintile (1 = lowest), povertyPct, realIncomeChangePct (2024 dollars), povertyChangePts, lightChangePct",
+      "units": "various",
+      "limitations": [
+        "ACS 5-year estimates have margins of error, large in small tracts.",
+        "2010–2014 values moved to 2020 tracts by land-area weights (Census relationship file)."
+      ]
+    },
+    {
+      "id": "population_change",
+      "title": "Population change, ACS 2010–2014 to 2020–2024",
+      "url": "/demos/after-dark-nyc/data/real/tract_analysis.geojson",
+      "status": "verified",
+      "referencePeriod": "ACS 5-year 2010–2014 vs 2020–2024",
+      "sourceUrl": "https://P3ePLMYs2RVChkJx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Population_View_Boundaries/FeatureServer",
+      "metric": "pop2014, pop2024, popChangePct",
+      "units": "%",
+      "limitations": [
+        "Survey estimates, not counts.",
+        "Tracts under 50 residents in 2010–2014 have no % change."
+      ]
+    },
+    {
+      "id": "vegetation_change",
+      "title": "Vegetation change, summer 2013 vs 2025 (Landsat 8 NDVI)",
+      "url": "/demos/after-dark-nyc/data/real/tract_analysis.geojson",
+      "status": "verified",
+      "referencePeriod": "June–August 2013 and 2025",
+      "sourceUrl": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2",
+      "metric": "ndvi2013, ndvi2025, ndviChange; ndviChangeHotSpot = Gi* class",
+      "units": "NDVI",
+      "limitations": [
+        "30 m; summer medians; single-year snapshots."
+      ]
+    },
+    {
+      "id": "bird_light",
+      "title": "Bird–light conflict screening index",
+      "url": "/demos/after-dark-nyc/data/real/tract_analysis.geojson",
+      "status": "verified",
+      "referencePeriod": "Light 2025; PLUTO 26v2; ESA WorldCover 2021",
+      "sourceUrl": "https://data.cityofnewyork.us/City-Government/Primary-Land-Use-Tax-Lot-Output-PLUTO-/64uk-42ks",
+      "metric": "birdLightIndex (0–1) = cube root of percentile ranks of 2025 light × buildings ≥10 floors per km² × green share of tract and 7 nearest tracts; birdLightHotSpot = Gi* class",
+      "units": "index 0–1",
+      "limitations": [
+        "Screening index from known collision risk factors, not observed collisions or bird counts.",
+        "Migration timing (BirdCast) is regional context only."
+      ]
+    },
+    {
+      "id": "commerce_energy",
+      "title": "Commercial floor area, building energy and ad kiosks",
+      "url": "/demos/after-dark-nyc/data/real/tract_analysis.geojson",
+      "status": "verified",
+      "referencePeriod": "PLUTO 26v2; LL84 report year 2024; LinkNYC live kiosks",
+      "sourceUrl": "https://data.cityofnewyork.us/Environment/NYC-Building-Energy-and-Water-Data-Disclosure-for-/5zyy-y8am",
+      "metric": "commercialAreaSqft, commercialSharePct, officeAreaSqft, retailAreaSqft, benchmarkedKwh, benchmarkedKwhPerKm2, benchmarkedBuildings, linknycKiosks",
+      "units": "various",
+      "limitations": [
+        "LL84 covers buildings over 25,000 sq ft only; electricity is whole-building use, not outdoor lighting.",
+        "Kiosk count, not screen brightness."
+      ]
+    },
+    {
+      "id": "over_lit",
+      "title": "Brighter than expected (random forest)",
+      "url": "/demos/after-dark-nyc/data/real/tract_analysis.geojson",
+      "status": "verified",
+      "referencePeriod": "Light 2025 vs model of built environment",
+      "sourceUrl": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+      "metric": "predictedLight from a random forest (spatial cross-validation by borough, R² 0.47); lightVsPredicted = observed ÷ predicted (≥ 1.5 = over-lit)",
+      "units": "ratio",
+      "limitations": [
+        "Model explains about half the variation; airports and stadiums are not in the model."
+      ]
+    },
+    {
+      "id": "night_crime",
+      "title": "Night felonies 2013 vs 2025 (exploratory)",
+      "url": "/demos/after-dark-nyc/data/real/tract_analysis.geojson",
+      "status": "verified",
+      "referencePeriod": "NYPD complaints, 8 PM–5 AM, 2013 and 2025",
+      "sourceUrl": "https://data.cityofnewyork.us/Public-Safety/NYPD-Complaint-Data-Historic/qgea-i56i",
+      "metric": "nightFelonies2013, nightFelonies2025, nightFelonyRatePer1k2025 (per 1,000 residents), nightFelonyChangePct",
+      "units": "count",
+      "limitations": [
+        "Reported complaints, not all crime.",
+        "Exploratory overlap only; says nothing about whether lighting affects safety."
+      ]
+    },
+    {
+      "id": "parks_light",
+      "title": "Light and migrating birds in large parks, 2013 vs 2025",
+      "url": "/demos/after-dark-nyc/data/real/parks_light.geojson",
+      "status": "verified",
+      "referencePeriod": "April–October 2013 and 2025",
+      "sourceUrl": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+      "metric": "light2013, light2025, changePct; warblerShare{Spring,Fall}{2013,2025} (% of eBird bird records that are wood-warblers), birdRecords…; hlStopoverBrightened",
+      "units": "nW/cm²/sr",
+      "limitations": [
+        "~500 m pixels: light from park edges and nearby streets is included.",
+        "eBird is where birders go, not a census; shares control for effort."
+      ]
+    },
+    {
+      "id": "health",
+      "title": "Health: short sleep and mental distress (CDC)",
+      "url": "/demos/after-dark-nyc/data/real/tract_analysis.geojson",
+      "status": "verified",
+      "referencePeriod": "500 Cities (BRFSS 2014) vs PLACES 2025 release",
+      "sourceUrl": "https://data.cdc.gov/500-Cities-Places/PLACES-Census-Tract-Data-GIS-Friendly-Format-2025-/yjkw-uj5s",
+      "metric": "shortSleepPct2014, shortSleepPct2025, mentalDistressPct2014, mentalDistressPct2025, depressionPct2025 (% of adults)",
+      "units": "% of adults",
+      "limitations": [
+        "Model-based small-area estimates; they follow demographics.",
+        "Overlap only; not evidence that light affects health."
+      ]
+    },
+    {
+      "id": "heat",
+      "title": "Summer land surface temperature (Landsat 8)",
+      "url": "/demos/after-dark-nyc/data/real/tract_analysis.geojson",
+      "status": "verified",
+      "referencePeriod": "June–August 2013 and 2025",
+      "sourceUrl": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2",
+      "metric": "lst2013, lst2025, lstChange (°C); hlHotAndBright flag",
+      "units": "°C",
+      "limitations": [
+        "Daytime overpass (~10:30 AM); single-summer medians vary with weather."
+      ]
+    },
+    {
+      "id": "water_light",
+      "title": "Light on adjacent water",
+      "url": "/demos/after-dark-nyc/data/real/tract_analysis.geojson",
+      "status": "verified",
+      "referencePeriod": "April–October 2013 and 2025",
+      "sourceUrl": "https://developers.google.com/earth-engine/datasets/catalog/JRC_GSW1_4_GlobalSurfaceWater",
+      "metric": "waterLight2013, waterLight2025, waterLightChangePct: light over water (JRC occurrence ≥ 50%) within 500 m of the tract; citywide yearly series in story_charts.json",
+      "units": "nW/cm²/sr",
+      "limitations": [
+        "~500 m pixels: much of this is land light spilling onto water.",
+        "Measures light, not effects on aquatic life."
+      ]
+    },
+    {
+      "id": "migration",
+      "title": "Bird migration nights: light and risk, 2013 vs 2025",
+      "url": "/demos/after-dark-nyc/data/real/tract_analysis.geojson",
+      "status": "verified",
+      "referencePeriod": "Spring Apr 15–May 31 and fall Sep–Oct, 2013 and 2025",
+      "sourceUrl": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+      "metric": "springLight2013/2025, fallLight2013/2025, birdFallIndex2013/2025, birdRiskChangeHotSpot; hlBirdRiskRising flag",
+      "units": "nW/cm²/sr; index 0–1",
+      "limitations": [
+        "Exposure and risk factors, not observed collisions.",
+        "Bird presence by park is in parks_light.geojson (eBird via GBIF)."
+      ]
+    },
+    {
+      "id": "ground_change",
+      "title": "AI-detected ground change, 2017–2025 (Satellite Embedding)",
+      "url": "/demos/after-dark-nyc/data/real/tract_analysis.geojson",
+      "status": "verified",
+      "referencePeriod": "Annual embeddings 2017 and 2025",
+      "sourceUrl": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL",
+      "metric": "groundChange2017_2025 (1 − cosine similarity of 64-d embeddings), changedGroundPct, lightChange2017_2025Pct; landscapeType (k-means on 2025 embeddings); hlGroundChangedBrightened",
+      "units": "0–1",
+      "limitations": [
+        "Embeddings start in 2017.",
+        "Measures change in what the ground looks like, not what was built."
+      ]
+    },
+    {
+      "id": "local_drivers",
+      "title": "What drives light here? (Geographically Weighted Regression)",
+      "url": "/demos/after-dark-nyc/data/real/tract_analysis.geojson",
+      "status": "verified",
+      "referencePeriod": "Light 2025; PLUTO 26v2; ACS 2020–2024; Landsat 2025",
+      "sourceUrl": "https://github.com/marymanruzhang/after-dark-nyc-data/blob/main/scripts/geoai_extras.py",
+      "metric": "gwrStrongestDriver (commercial / population / vegetation); gwrCommercialCoef, gwrPopulationCoef, gwrVegetationCoef, gwrLocalR2",
+      "units": "standardized coefficient",
+      "limitations": [
+        "Local associations, not causes.",
+        "Bandwidth 90 nearest tracts (leave-one-out CV)."
+      ]
+    },
+    {
+      "id": "lights_out_priority",
+      "title": "Lights Out priority",
+      "url": "/demos/after-dark-nyc/data/real/tract_analysis.geojson",
+      "status": "verified",
+      "referencePeriod": "2025",
+      "sourceUrl": "https://github.com/marymanruzhang/after-dark-nyc-data/blob/main/scripts/geoai_extras.py",
+      "metric": "lightsOutPriority (0–1) = geometric mean of percentile ranks of over-lighting, bird–light risk and brightness; hlLightsOutPriority = top 10%",
+      "units": "index 0–1",
+      "limitations": [
+        "A ranking for discussion, not a policy forecast or a simulation of dimming."
+      ]
+    },
+    {
+      "id": "light_complaints",
+      "title": "311 light complaints (light trespass, dayburning)",
+      "url": "/demos/after-dark-nyc/data/real/light_complaints.geojson",
+      "status": "verified",
+      "referencePeriod": "2013 and 2025 (yearly counts 2010–2025 in story_charts.json)",
+      "sourceUrl": "https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9",
+      "metric": "Points: type (light_trespass / dayburning), year; tract counts lightTrespass2013/2025, dayburning2013/2025 in tract_analysis",
+      "units": "complaints",
+      "limitations": [
+        "Complaints reflect who reports, not all light trespass.",
+        "Coordinates rounded to ~10 m."
+      ]
+    },
+    {
+      "id": "buildings_energy",
+      "title": "Large buildings' electricity use (LL84)",
+      "url": "/demos/after-dark-nyc/data/real/buildings_energy.geojson",
+      "status": "verified",
+      "referencePeriod": "Report year 2024",
+      "sourceUrl": "https://data.cityofnewyork.us/Environment/NYC-Building-Energy-and-Water-Data-Disclosure-for-/5zyy-y8am",
+      "metric": "Points: kwh (whole-building electricity), use (Office / Residential / Retail / Hotel / other), bbl",
+      "units": "kWh",
+      "limitations": [
+        "Buildings over 25,000 sq ft only.",
+        "Whole-building electricity, not outdoor lighting."
+      ]
+    },
+    {
+      "id": "linknyc_kiosks",
+      "title": "LinkNYC ad kiosks",
+      "url": "/demos/after-dark-nyc/data/real/linknyc_kiosks.geojson",
+      "status": "verified",
+      "referencePeriod": "Live kiosks, November 2026",
+      "sourceUrl": "https://data.cityofnewyork.us/Social-Services/LinkNYC-Kiosk-Locations/s4kf-3yrf",
+      "metric": "Points, one per kiosk (two digital ad screens each)",
+      "units": "kiosks",
+      "limitations": [
+        "Location only, not screen brightness."
+      ]
+    }
+  ]
+}

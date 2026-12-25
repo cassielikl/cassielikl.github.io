@@ -1,6 +1,5 @@
-:HL["/_next/static/css/d72e2b3a3225d1f7.css","style"]
+:HL["/_next/static/css/c82bc0649c518e8c.css","style"]
 :HL["/figma-batch1/gen-motif/raw-9.gif","image"]
-:HL["/project-media/gen-motif/huggingface.png","image"]
 :HL["/project-media/gen-motif/12.jpg","image"]
 :HL["/figma-batch1/gen-motif/raw-16.png","image"]
 :HL["/figma-batch1/gen-motif/raw-14.png","image"]
@@ -14,4 +13,4 @@
 :HL["/project-media/gen-motif/15.jpg","image"]
 :HL["/figma-batch1/gen-motif/raw-19.png","image"]
 :HL["/figma-batch1/gen-motif/raw-10.png","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"gen-motif","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"bhwiGwwQAJT2VuCOJGUwG"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"gen-motif","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"UmPjfMrCOCFO5hlisRXmW"}

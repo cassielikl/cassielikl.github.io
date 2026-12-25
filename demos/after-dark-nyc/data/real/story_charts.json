@@ -1,0 +1,227 @@
+{
+ "citywideMedianByYear": {
+  "2013": 62.68,
+  "2014": 62.31,
+  "2015": 59.7,
+  "2016": 57.14,
+  "2017": 57.81,
+  "2018": 56.65,
+  "2019": 56.6,
+  "2020": 56.56,
+  "2021": 60.0,
+  "2022": 61.19,
+  "2023": 61.92,
+  "2024": 63.13,
+  "2025": 67.37
+ },
+ "incomeFifths": [
+  {
+   "fifth": 1,
+   "medianLight2025": 87.9,
+   "medianChangePct": 11.1,
+   "residents": 2050364
+  },
+  {
+   "fifth": 2,
+   "medianLight2025": 69.2,
+   "medianChangePct": 7.3,
+   "residents": 1748206
+  },
+  {
+   "fifth": 3,
+   "medianLight2025": 62.0,
+   "medianChangePct": 5.2,
+   "residents": 1591300
+  },
+  {
+   "fifth": 4,
+   "medianLight2025": 53.9,
+   "medianChangePct": -2.5,
+   "residents": 1566050
+  },
+  {
+   "fifth": 5,
+   "medianLight2025": 68.5,
+   "medianChangePct": 0.3,
+   "residents": 1792907
+  }
+ ],
+ "commercialVsNot": {
+  "mostlyCommercial": 12.2,
+  "other": 3.7
+ },
+ "kioskVsNot": {
+  "withKiosks": 9.1,
+  "without": 2.2
+ },
+ "nearshoreWaterLightByYear": {
+  "2013": 13.92,
+  "2014": 14.16,
+  "2015": 13.9,
+  "2016": 13.43,
+  "2017": 13.71,
+  "2018": 13.92,
+  "2019": 14.47,
+  "2020": 14.1,
+  "2021": 14.73,
+  "2022": 14.62,
+  "2023": 16.68,
+  "2024": 16.46,
+  "2025": 17.14
+ },
+ "changeVsLightChange": [
+  {
+   "factor": "Population (ACS 2010-14 -> 2020-24, %)",
+   "n": 2273,
+   "spearmanRho": 0.04,
+   "p": 0.067,
+   "partlyBuiltIn": false
+  },
+  {
+   "factor": "Real median income (%)",
+   "n": 2198,
+   "spearmanRho": 0.18,
+   "p": 2.8e-18,
+   "partlyBuiltIn": false
+  },
+  {
+   "factor": "Poverty rate (pts)",
+   "n": 2236,
+   "spearmanRho": -0.18,
+   "p": 2e-17,
+   "partlyBuiltIn": false
+  },
+  {
+   "factor": "Short sleep (500 Cities 2014 -> PLACES 2025, pts)",
+   "n": 2227,
+   "spearmanRho": -0.04,
+   "p": 0.041,
+   "partlyBuiltIn": false
+  },
+  {
+   "factor": "Frequent mental distress (pts)",
+   "n": 2227,
+   "spearmanRho": -0.13,
+   "p": 1.6e-10,
+   "partlyBuiltIn": false
+  },
+  {
+   "factor": "Night felonies (%)",
+   "n": 1716,
+   "spearmanRho": 0.09,
+   "p": 0.00016,
+   "partlyBuiltIn": false
+  },
+  {
+   "factor": "Vegetation NDVI (summer)",
+   "n": 2325,
+   "spearmanRho": 0.22,
+   "p": 2.2e-27,
+   "partlyBuiltIn": false
+  },
+  {
+   "factor": "Surface temperature (C, summer)",
+   "n": 2325,
+   "spearmanRho": -0.2,
+   "p": 2.1e-21,
+   "partlyBuiltIn": false
+  },
+  {
+   "factor": "Light on adjacent water (%)",
+   "n": 748,
+   "spearmanRho": 0.64,
+   "p": 1.2e-86,
+   "partlyBuiltIn": true
+  },
+  {
+   "factor": "Fall-migration bird-light index",
+   "n": 2325,
+   "spearmanRho": 0.87,
+   "p": 0.0,
+   "partlyBuiltIn": true
+  }
+ ],
+ "highlightCounts": {
+  "hlGreenBrightened": 76,
+  "hlPovertyBrightened": 209,
+  "hlOverLit": 127,
+  "hlBirdHotSpot": 409,
+  "hlBirdRiskRising": 454,
+  "hlHotAndBright": 53,
+  "hlCommercialBrightened": 158,
+  "hlGroundChangedBrightened": 130,
+  "hlLightsOutPriority": 233
+ },
+ "note": "All values verified; computed by scripts/analysis.py. Correlations describe overlap, not cause.",
+ "gwr": {
+  "bandwidthTracts": 90,
+  "olsR2": 0.42,
+  "gwrLooR2": 0.78
+ },
+ "lightComplaintsByYear": {
+  "2010": {
+   "light_trespass": 57,
+   "dayburning": 2767
+  },
+  "2011": {
+   "light_trespass": 59,
+   "dayburning": 1836
+  },
+  "2012": {
+   "light_trespass": 48,
+   "dayburning": 1425
+  },
+  "2013": {
+   "light_trespass": 141,
+   "dayburning": 1358
+  },
+  "2014": {
+   "light_trespass": 475,
+   "dayburning": 1143
+  },
+  "2015": {
+   "light_trespass": 132,
+   "dayburning": 1480
+  },
+  "2016": {
+   "light_trespass": 167,
+   "dayburning": 1331
+  },
+  "2017": {
+   "light_trespass": 173,
+   "dayburning": 1039
+  },
+  "2018": {
+   "light_trespass": 262,
+   "dayburning": 784
+  },
+  "2019": {
+   "light_trespass": 212,
+   "dayburning": 690
+  },
+  "2020": {
+   "light_trespass": 209,
+   "dayburning": 551
+  },
+  "2021": {
+   "light_trespass": 255,
+   "dayburning": 562
+  },
+  "2022": {
+   "light_trespass": 341,
+   "dayburning": 1018
+  },
+  "2023": {
+   "light_trespass": 288,
+   "dayburning": 903
+  },
+  "2024": {
+   "light_trespass": 359,
+   "dayburning": 744
+  },
+  "2025": {
+   "light_trespass": 426,
+   "dayburning": 617
+  }
+ }
+}

@@ -1,4 +1,4 @@
-:HL["/_next/static/css/d72e2b3a3225d1f7.css","style"]
+:HL["/_next/static/css/c82bc0649c518e8c.css","style"]
 :HL["/figma-exact/cohere/hero.png","image"]
 :HL["/figma-exact/cohere/research-trends.png","image"]
 :HL["/figma-exact/cohere/opportunities.png","image"]
@@ -8,4 +8,4 @@
 :HL["/figma-exact/cohere/scenarios-b.png","image"]
 :HL["/figma-exact/cohere/implementation.png","image"]
 :HL["/figma-exact/cohere/final-strategy.png","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"cohere","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"bhwiGwwQAJT2VuCOJGUwG"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"work","param":null,"prefetchHints":0,"slots":{"children":{"name":"cohere","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"UmPjfMrCOCFO5hlisRXmW"}

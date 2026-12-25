@@ -1,0 +1,5059 @@
+{
+ "version": 1,
+ "mapBackground": "#0b1026",
+ "noDataColor": "#22263a",
+ "rules": [
+  "One overlay at a time on top of the light layer (or the dimmed basemap).",
+  "Always show the legend and the date chip; legends list colors with text labels, so color is never the only cue.",
+  "Tract panel shows the exact value, so no number depends on reading a color."
+ ],
+ "lightRaster": {
+  "paint": {
+   "raster-opacity": 0.85,
+   "raster-resampling": "nearest"
+  },
+  "legendFrom": "manifest.scale"
+ },
+ "layers": {
+  "light_change": {
+   "kind": "diverging",
+   "property": "lightChangePct",
+   "breaks": [
+    -25,
+    -10,
+    10,
+    25
+   ],
+   "colors": [
+    "#6da7ec",
+    "#256abf",
+    "#383835",
+    "#a33232",
+    "#f28b86"
+   ],
+   "legend": [
+    {
+     "color": "#6da7ec",
+     "label": "25%+ dimmer"
+    },
+    {
+     "color": "#256abf",
+     "label": "10–25% dimmer"
+    },
+    {
+     "color": "#383835",
+     "label": "Within ±10%"
+    },
+    {
+     "color": "#a33232",
+     "label": "10–25% brighter"
+    },
+    {
+     "color": "#f28b86",
+     "label": "25%+ brighter"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "lightChangePct"
+      ],
+      null
+     ],
+     "#22263a",
+     [
+      "step",
+      [
+       "get",
+       "lightChangePct"
+      ],
+      "#6da7ec",
+      -25,
+      "#256abf",
+      -10,
+      "#383835",
+      10,
+      "#a33232",
+      25,
+      "#f28b86"
+     ]
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "light_change",
+   "title": "Light change, 2013 → 2025",
+   "dateChip": "Then 2013 · Now 2025",
+   "source": "NASA Black Marble VNP46A2",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on"
+  },
+  "light_trend": {
+   "kind": "diverging",
+   "property": "trendPctPerYear",
+   "breaks": [
+    -2,
+    -0.75,
+    0.75,
+    2
+   ],
+   "colors": [
+    "#6da7ec",
+    "#256abf",
+    "#383835",
+    "#a33232",
+    "#f28b86"
+   ],
+   "legend": [
+    {
+     "color": "#6da7ec",
+     "label": "Falling > 2%/yr"
+    },
+    {
+     "color": "#256abf",
+     "label": "Falling 0.75–2%/yr"
+    },
+    {
+     "color": "#383835",
+     "label": "Flat"
+    },
+    {
+     "color": "#a33232",
+     "label": "Rising 0.75–2%/yr"
+    },
+    {
+     "color": "#f28b86",
+     "label": "Rising > 2%/yr"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "trendPctPerYear"
+      ],
+      null
+     ],
+     "#22263a",
+     [
+      "step",
+      [
+       "get",
+       "trendPctPerYear"
+      ],
+      "#6da7ec",
+      -2,
+      "#256abf",
+      -0.75,
+      "#383835",
+      0.75,
+      "#a33232",
+      2,
+      "#f28b86"
+     ]
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "light_trend",
+   "title": "Yearly trend 2013–2025",
+   "dateChip": "Every year 2013–2025",
+   "source": "NASA Black Marble VNP46A2; Sen's slope",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on",
+   "note": "Grey out tracts where trend == 'No significant trend' if you want significance-only display."
+  },
+  "emerging_hotspots": {
+   "kind": "unique",
+   "property": "emergingHotSpot",
+   "legend": [
+    {
+     "color": "#f28b86",
+     "label": "Bright cluster, getting brighter (new / consecutive / intensifying)"
+    },
+    {
+     "color": "#a33232",
+     "label": "Bright cluster, steady or fading"
+    },
+    {
+     "color": "#383835",
+     "label": "No pattern"
+    },
+    {
+     "color": "#256abf",
+     "label": "Dark cluster, steady or fading"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "Dark cluster, getting darker (new / consecutive / intensifying)"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "match",
+     [
+      "get",
+      "emergingHotSpot"
+     ],
+     [
+      "New Hot Spot",
+      "Consecutive Hot Spot",
+      "Intensifying Hot Spot"
+     ],
+     "#f28b86",
+     [
+      "Persistent Hot Spot",
+      "Diminishing Hot Spot",
+      "Sporadic Hot Spot",
+      "Oscillating Hot Spot",
+      "Historical Hot Spot"
+     ],
+     "#a33232",
+     [
+      "Persistent Cold Spot",
+      "Diminishing Cold Spot",
+      "Sporadic Cold Spot",
+      "Oscillating Cold Spot",
+      "Historical Cold Spot"
+     ],
+     "#256abf",
+     [
+      "New Cold Spot",
+      "Consecutive Cold Spot",
+      "Intensifying Cold Spot"
+     ],
+     "#6da7ec",
+     "#383835"
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "emerging_hotspots",
+   "title": "Emerging hot spots of light, 2013–2025",
+   "dateChip": "Every year 2013–2025",
+   "source": "Emerging Hot Spot Analysis (yearly Gi*)",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on"
+  },
+  "change_hotspots": {
+   "kind": "unique",
+   "property": "hotspot",
+   "legend": [
+    {
+     "color": "#f28b86",
+     "label": "Brightening cluster (95–99% confidence)"
+    },
+    {
+     "color": "#a33232",
+     "label": "Brightening cluster (90%)"
+    },
+    {
+     "color": "#383835",
+     "label": "Not significant"
+    },
+    {
+     "color": "#256abf",
+     "label": "Dimming cluster (90%)"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "Dimming cluster (95–99% confidence)"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "match",
+     [
+      "get",
+      "hotspot"
+     ],
+     [
+      "Hot Spot - 99% Confidence",
+      "Hot Spot - 95% Confidence"
+     ],
+     "#f28b86",
+     "Hot Spot - 90% Confidence",
+     "#a33232",
+     "Cold Spot - 90% Confidence",
+     "#256abf",
+     [
+      "Cold Spot - 99% Confidence",
+      "Cold Spot - 95% Confidence"
+     ],
+     "#6da7ec",
+     "#383835"
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "change_hotspots",
+   "title": "Hot spots of change, 2013 → 2025",
+   "dateChip": "Then 2013 · Now 2025",
+   "source": "Getis-Ord Gi*",
+   "url": "/data/real/change_hotspots.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on"
+  },
+  "equity_income": {
+   "kind": "graduated",
+   "property": "medianIncome",
+   "breaks": [
+    55709.6,
+    74311.4,
+    91947.0,
+    118434.2
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "11,094 – 55,710"
+    },
+    {
+     "color": "#256abf",
+     "label": "55,710 – 74,311"
+    },
+    {
+     "color": "#3987e5",
+     "label": "74,311 – 91,947"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "91,947 – 118,434"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "118,434 – 250,001"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "medianIncome"
+      ],
+      null
+     ],
+     "#22263a",
+     [
+      "step",
+      [
+       "get",
+       "medianIncome"
+      ],
+      "#184f95",
+      55709.6,
+      "#256abf",
+      74311.4,
+      "#3987e5",
+      91947.0,
+      "#6da7ec",
+      118434.2,
+      "#b7d3f6"
+     ]
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "equity_income",
+   "title": "Median household income",
+   "dateChip": "Now · ACS 2020–24",
+   "source": "ArcGIS Living Atlas (ACS)",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on"
+  },
+  "equity_poverty": {
+   "kind": "graduated",
+   "property": "povertyPct",
+   "breaks": [
+    7.1,
+    11.6,
+    17.2,
+    26.4
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "0.00% – 7.1%"
+    },
+    {
+     "color": "#256abf",
+     "label": "7.1% – 12%"
+    },
+    {
+     "color": "#3987e5",
+     "label": "12% – 17%"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "17% – 26%"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "26% – 100%"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "povertyPct"
+      ],
+      null
+     ],
+     "#22263a",
+     [
+      "step",
+      [
+       "get",
+       "povertyPct"
+      ],
+      "#184f95",
+      7.1,
+      "#256abf",
+      11.6,
+      "#3987e5",
+      17.2,
+      "#6da7ec",
+      26.4,
+      "#b7d3f6"
+     ]
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "equity_poverty",
+   "title": "Poverty rate",
+   "dateChip": "Now · ACS 2020–24",
+   "source": "ArcGIS Living Atlas (ACS)",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on"
+  },
+  "population_change": {
+   "kind": "diverging",
+   "property": "popChangePct",
+   "breaks": [
+    -20,
+    -5,
+    5,
+    20
+   ],
+   "colors": [
+    "#6da7ec",
+    "#256abf",
+    "#383835",
+    "#a33232",
+    "#f28b86"
+   ],
+   "legend": [
+    {
+     "color": "#6da7ec",
+     "label": "Lost 20%+"
+    },
+    {
+     "color": "#256abf",
+     "label": "Lost 5–20%"
+    },
+    {
+     "color": "#383835",
+     "label": "Within ±5%"
+    },
+    {
+     "color": "#a33232",
+     "label": "Grew 5–20%"
+    },
+    {
+     "color": "#f28b86",
+     "label": "Grew 20%+"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "popChangePct"
+      ],
+      null
+     ],
+     "#22263a",
+     [
+      "step",
+      [
+       "get",
+       "popChangePct"
+      ],
+      "#6da7ec",
+      -20,
+      "#256abf",
+      -5,
+      "#383835",
+      5,
+      "#a33232",
+      20,
+      "#f28b86"
+     ]
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "population_change",
+   "title": "Population change",
+   "dateChip": "Then 2010–14 · Now 2020–24",
+   "source": "ACS via Living Atlas, crosswalked",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on"
+  },
+  "health_sleep": {
+   "kind": "graduated",
+   "property": "shortSleepPct2025",
+   "breaks": [
+    34.8,
+    38.1,
+    41.2,
+    44.3
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "24% – 35%"
+    },
+    {
+     "color": "#256abf",
+     "label": "35% – 38%"
+    },
+    {
+     "color": "#3987e5",
+     "label": "38% – 41%"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "41% – 44%"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "44% – 55%"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "shortSleepPct2025"
+      ],
+      null
+     ],
+     "#22263a",
+     [
+      "step",
+      [
+       "get",
+       "shortSleepPct2025"
+      ],
+      "#184f95",
+      34.8,
+      "#256abf",
+      38.1,
+      "#3987e5",
+      41.2,
+      "#6da7ec",
+      44.3,
+      "#b7d3f6"
+     ]
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "health_sleep",
+   "title": "Adults sleeping < 7 hours",
+   "dateChip": "Now · PLACES 2025 release",
+   "source": "CDC PLACES (model-based)",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on"
+  },
+  "health_distress": {
+   "kind": "graduated",
+   "property": "mentalDistressPct2025",
+   "breaks": [
+    13.2,
+    14.6,
+    15.8,
+    17.5
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "6.2% – 13%"
+    },
+    {
+     "color": "#256abf",
+     "label": "13% – 15%"
+    },
+    {
+     "color": "#3987e5",
+     "label": "15% – 16%"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "16% – 18%"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "18% – 29%"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "mentalDistressPct2025"
+      ],
+      null
+     ],
+     "#22263a",
+     [
+      "step",
+      [
+       "get",
+       "mentalDistressPct2025"
+      ],
+      "#184f95",
+      13.2,
+      "#256abf",
+      14.6,
+      "#3987e5",
+      15.8,
+      "#6da7ec",
+      17.5,
+      "#b7d3f6"
+     ]
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "health_distress",
+   "title": "Frequent mental distress",
+   "dateChip": "Now · PLACES 2025 release",
+   "source": "CDC PLACES (model-based)",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on"
+  },
+  "night_crime": {
+   "kind": "graduated",
+   "property": "nightFelonyRatePer1k2025",
+   "breaks": [
+    3.3,
+    5.0,
+    7.3,
+    10.8
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "0.00 – 3.3"
+    },
+    {
+     "color": "#256abf",
+     "label": "3.3 – 5.0"
+    },
+    {
+     "color": "#3987e5",
+     "label": "5.0 – 7.3"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "7.3 – 11"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "11 – 158"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "nightFelonyRatePer1k2025"
+      ],
+      null
+     ],
+     "#22263a",
+     [
+      "step",
+      [
+       "get",
+       "nightFelonyRatePer1k2025"
+      ],
+      "#184f95",
+      3.3,
+      "#256abf",
+      5.0,
+      "#3987e5",
+      7.3,
+      "#6da7ec",
+      10.8,
+      "#b7d3f6"
+     ]
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "night_crime",
+   "title": "Night felonies per 1,000 residents (Explore only)",
+   "dateChip": "Now · 2025",
+   "source": "NYPD complaints",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on"
+  },
+  "vegetation_change": {
+   "kind": "diverging",
+   "property": "ndviChange",
+   "breaks": [
+    -0.05,
+    -0.02,
+    0.02,
+    0.05
+   ],
+   "colors": [
+    "#f28b86",
+    "#a33232",
+    "#383835",
+    "#256abf",
+    "#6da7ec"
+   ],
+   "legend": [
+    {
+     "color": "#f28b86",
+     "label": "Lost a lot"
+    },
+    {
+     "color": "#a33232",
+     "label": "Lost some"
+    },
+    {
+     "color": "#383835",
+     "label": "Little change"
+    },
+    {
+     "color": "#256abf",
+     "label": "Gained some"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "Gained a lot"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "ndviChange"
+      ],
+      null
+     ],
+     "#22263a",
+     [
+      "step",
+      [
+       "get",
+       "ndviChange"
+      ],
+      "#f28b86",
+      -0.05,
+      "#a33232",
+      -0.02,
+      "#383835",
+      0.02,
+      "#256abf",
+      0.05,
+      "#6da7ec"
+     ]
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "vegetation_change",
+   "title": "Vegetation change, summer 2013 → 2025",
+   "dateChip": "Then 2013 · Now 2025",
+   "source": "Landsat 8 NDVI",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on",
+   "note": "Reversed diverging: red = vegetation lost, blue = gained."
+  },
+  "heat": {
+   "kind": "graduated",
+   "property": "lst2025",
+   "breaks": [
+    35.2,
+    36.2,
+    37.2,
+    38.3
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "26°C – 35°C"
+    },
+    {
+     "color": "#256abf",
+     "label": "35°C – 36°C"
+    },
+    {
+     "color": "#3987e5",
+     "label": "36°C – 37°C"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "37°C – 38°C"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "38°C – 44°C"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "lst2025"
+      ],
+      null
+     ],
+     "#22263a",
+     [
+      "step",
+      [
+       "get",
+       "lst2025"
+      ],
+      "#184f95",
+      35.2,
+      "#256abf",
+      36.2,
+      "#3987e5",
+      37.2,
+      "#6da7ec",
+      38.3,
+      "#b7d3f6"
+     ]
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "heat",
+   "title": "Summer surface temperature",
+   "dateChip": "Now · summer 2025",
+   "source": "Landsat 8 ST_B10",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on"
+  },
+  "water_light": {
+   "kind": "graduated",
+   "property": "waterLight2025",
+   "breaks": [
+    23.58,
+    39.96,
+    58.42,
+    77.92
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "3.6 – 24"
+    },
+    {
+     "color": "#256abf",
+     "label": "24 – 40"
+    },
+    {
+     "color": "#3987e5",
+     "label": "40 – 58"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "58 – 78"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "78 – 149"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "waterLight2025"
+      ],
+      null
+     ],
+     "#22263a",
+     [
+      "step",
+      [
+       "get",
+       "waterLight2025"
+      ],
+      "#184f95",
+      23.58,
+      "#256abf",
+      39.96,
+      "#3987e5",
+      58.42,
+      "#6da7ec",
+      77.92,
+      "#b7d3f6"
+     ]
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "water_light",
+   "title": "Light on adjacent water",
+   "dateChip": "Now · 2025",
+   "source": "VNP46A2 over JRC water",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on",
+   "note": "Inland tracts have no value (drawn as no-data)."
+  },
+  "bird_light": {
+   "kind": "unique",
+   "property": "birdLightHotSpot",
+   "legend": [
+    {
+     "color": "#f28b86",
+     "label": "High-risk cluster (95–99% confidence)"
+    },
+    {
+     "color": "#a33232",
+     "label": "High-risk cluster (90%)"
+    },
+    {
+     "color": "#383835",
+     "label": "Not significant"
+    },
+    {
+     "color": "#256abf",
+     "label": "Low-risk cluster (90%)"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "Low-risk cluster (95–99% confidence)"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "match",
+     [
+      "get",
+      "birdLightHotSpot"
+     ],
+     [
+      "Hot Spot - 99% Confidence",
+      "Hot Spot - 95% Confidence"
+     ],
+     "#f28b86",
+     "Hot Spot - 90% Confidence",
+     "#a33232",
+     "Cold Spot - 90% Confidence",
+     "#256abf",
+     [
+      "Cold Spot - 99% Confidence",
+      "Cold Spot - 95% Confidence"
+     ],
+     "#6da7ec",
+     "#383835"
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "bird_light",
+   "title": "Bird–light conflict hot spots",
+   "dateChip": "Now · 2025",
+   "source": "Light × PLUTO × WorldCover, Gi*",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on"
+  },
+  "bird_risk_rising": {
+   "kind": "unique",
+   "property": "birdRiskChangeHotSpot",
+   "legend": [
+    {
+     "color": "#f28b86",
+     "label": "Risk rising cluster (95–99% confidence)"
+    },
+    {
+     "color": "#a33232",
+     "label": "Risk rising cluster (90%)"
+    },
+    {
+     "color": "#383835",
+     "label": "Not significant"
+    },
+    {
+     "color": "#256abf",
+     "label": "Risk falling cluster (90%)"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "Risk falling cluster (95–99% confidence)"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "match",
+     [
+      "get",
+      "birdRiskChangeHotSpot"
+     ],
+     [
+      "Hot Spot - 99% Confidence",
+      "Hot Spot - 95% Confidence"
+     ],
+     "#f28b86",
+     "Hot Spot - 90% Confidence",
+     "#a33232",
+     "Cold Spot - 90% Confidence",
+     "#256abf",
+     [
+      "Cold Spot - 99% Confidence",
+      "Cold Spot - 95% Confidence"
+     ],
+     "#6da7ec",
+     "#383835"
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "bird_risk_rising",
+   "title": "Fall migration risk change, 2013 → 2025",
+   "dateChip": "Then 2013 · Now 2025",
+   "source": "Fall migration light × buildings × green, Gi*",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on"
+  },
+  "over_lit": {
+   "kind": "diverging",
+   "property": "lightVsPredicted",
+   "breaks": [
+    0.67,
+    0.9,
+    1.1,
+    1.5
+   ],
+   "colors": [
+    "#6da7ec",
+    "#256abf",
+    "#383835",
+    "#a33232",
+    "#f28b86"
+   ],
+   "legend": [
+    {
+     "color": "#6da7ec",
+     "label": "Much darker than expected"
+    },
+    {
+     "color": "#256abf",
+     "label": "Darker"
+    },
+    {
+     "color": "#383835",
+     "label": "As expected"
+    },
+    {
+     "color": "#a33232",
+     "label": "Brighter"
+    },
+    {
+     "color": "#f28b86",
+     "label": "1.5×+ brighter than expected"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "lightVsPredicted"
+      ],
+      null
+     ],
+     "#22263a",
+     [
+      "step",
+      [
+       "get",
+       "lightVsPredicted"
+      ],
+      "#6da7ec",
+      0.67,
+      "#256abf",
+      0.9,
+      "#383835",
+      1.1,
+      "#a33232",
+      1.5,
+      "#f28b86"
+     ]
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "over_lit",
+   "title": "Brighter than expected (ML)",
+   "dateChip": "Now · 2025",
+   "source": "Random forest",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on"
+  },
+  "local_drivers": {
+   "kind": "unique",
+   "property": "gwrStrongestDriver",
+   "legend": [
+    {
+     "color": "#3987e5",
+     "label": "Population"
+    },
+    {
+     "color": "#d95926",
+     "label": "Commercial floor area"
+    },
+    {
+     "color": "#199e70",
+     "label": "Vegetation (darker)"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "match",
+     [
+      "get",
+      "gwrStrongestDriver"
+     ],
+     "population",
+     "#3987e5",
+     "commercial",
+     "#d95926",
+     "vegetation",
+     "#199e70",
+     "#5a5a55"
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "local_drivers",
+   "title": "What drives light here (GWR)",
+   "dateChip": "Now · 2025",
+   "source": "Geographically Weighted Regression",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on"
+  },
+  "landscape_type": {
+   "kind": "unique",
+   "property": "landscapeType",
+   "legend": [
+    {
+     "color": "#3987e5",
+     "label": "Dense mid-rise"
+    },
+    {
+     "color": "#d95926",
+     "label": "Low-rise residential"
+    },
+    {
+     "color": "#199e70",
+     "label": "Green / open space"
+    },
+    {
+     "color": "#5a5a55",
+     "label": "Other (commercial / industrial)"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "match",
+     [
+      "get",
+      "landscapeType"
+     ],
+     "Dense mid-rise, bright (82)",
+     "#3987e5",
+     [
+      "Low-rise residential, medium (70)",
+      "Low-rise residential, dark (47)",
+      "Low-rise residential, dark (43)",
+      "Low-rise residential, medium (69)"
+     ],
+     "#d95926",
+     [
+      "Green / open space, dark (28)",
+      "Green / open space, dark (39)"
+     ],
+     "#199e70",
+     "#5a5a55"
+    ],
+    "fill-opacity": 0.85
+   },
+   "id": "landscape_type",
+   "title": "AI landscape type (Satellite Embedding)",
+   "dateChip": "Now · 2025",
+   "source": "Google Satellite Embedding, k-means",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide (or opacity 0.2) while this overlay is on"
+  },
+  "lights_out_priority": {
+   "kind": "highlight",
+   "property": "hlLightsOutPriority",
+   "legend": [
+    {
+     "color": "#f2a541",
+     "label": "Top 10% priority (233 tracts) (outlined; light shows through)"
+    },
+    {
+     "color": "rgba(11,16,38,0.55)",
+     "label": "Other tracts (darkened)"
+    }
+   ],
+   "lightRaster": "keep on (spotlight)",
+   "paint": {
+    "fill-color": "#05081a",
+    "fill-opacity": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlLightsOutPriority"
+      ],
+      true
+     ],
+     0.0,
+     0.7
+    ]
+   },
+   "id": "lights_out_priority",
+   "title": "Lights Out priority",
+   "dateChip": "Now · 2025",
+   "source": "Over-lighting × bird risk × brightness",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlLightsOutPriority"
+      ],
+      true
+     ],
+     "#f2a541",
+     "rgba(0,0,0,0)"
+    ],
+    "line-width": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlLightsOutPriority"
+      ],
+      true
+     ],
+     1.6,
+     0
+    ]
+   }
+  },
+  "hlPovertyBrightened": {
+   "kind": "highlight",
+   "property": "hlPovertyBrightened",
+   "legend": [
+    {
+     "color": "#f2a541",
+     "label": "High poverty and >10% brighter (outlined; light shows through)"
+    },
+    {
+     "color": "rgba(11,16,38,0.55)",
+     "label": "Other tracts (darkened)"
+    }
+   ],
+   "lightRaster": "keep on (spotlight)",
+   "paint": {
+    "fill-color": "#05081a",
+    "fill-opacity": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlPovertyBrightened"
+      ],
+      true
+     ],
+     0.0,
+     0.7
+    ]
+   },
+   "id": "hlPovertyBrightened",
+   "title": "High poverty and >10% brighter",
+   "dateChip": "Highlight",
+   "source": "See FINDINGS.md",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlPovertyBrightened"
+      ],
+      true
+     ],
+     "#f2a541",
+     "rgba(0,0,0,0)"
+    ],
+    "line-width": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlPovertyBrightened"
+      ],
+      true
+     ],
+     1.6,
+     0
+    ]
+   }
+  },
+  "hlGreenBrightened": {
+   "kind": "highlight",
+   "property": "hlGreenBrightened",
+   "legend": [
+    {
+     "color": "#f2a541",
+     "label": "≥30% green and >10% brighter (outlined; light shows through)"
+    },
+    {
+     "color": "rgba(11,16,38,0.55)",
+     "label": "Other tracts (darkened)"
+    }
+   ],
+   "lightRaster": "keep on (spotlight)",
+   "paint": {
+    "fill-color": "#05081a",
+    "fill-opacity": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlGreenBrightened"
+      ],
+      true
+     ],
+     0.0,
+     0.7
+    ]
+   },
+   "id": "hlGreenBrightened",
+   "title": "≥30% green and >10% brighter",
+   "dateChip": "Highlight",
+   "source": "See FINDINGS.md",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlGreenBrightened"
+      ],
+      true
+     ],
+     "#f2a541",
+     "rgba(0,0,0,0)"
+    ],
+    "line-width": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlGreenBrightened"
+      ],
+      true
+     ],
+     1.6,
+     0
+    ]
+   }
+  },
+  "hlOverLit": {
+   "kind": "highlight",
+   "property": "hlOverLit",
+   "legend": [
+    {
+     "color": "#f2a541",
+     "label": "1.5×+ brighter than expected (outlined; light shows through)"
+    },
+    {
+     "color": "rgba(11,16,38,0.55)",
+     "label": "Other tracts (darkened)"
+    }
+   ],
+   "lightRaster": "keep on (spotlight)",
+   "paint": {
+    "fill-color": "#05081a",
+    "fill-opacity": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlOverLit"
+      ],
+      true
+     ],
+     0.0,
+     0.7
+    ]
+   },
+   "id": "hlOverLit",
+   "title": "1.5×+ brighter than expected",
+   "dateChip": "Highlight",
+   "source": "See FINDINGS.md",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlOverLit"
+      ],
+      true
+     ],
+     "#f2a541",
+     "rgba(0,0,0,0)"
+    ],
+    "line-width": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlOverLit"
+      ],
+      true
+     ],
+     1.6,
+     0
+    ]
+   }
+  },
+  "hlBirdRiskRising": {
+   "kind": "highlight",
+   "property": "hlBirdRiskRising",
+   "legend": [
+    {
+     "color": "#f2a541",
+     "label": "Fall migration risk rising (outlined; light shows through)"
+    },
+    {
+     "color": "rgba(11,16,38,0.55)",
+     "label": "Other tracts (darkened)"
+    }
+   ],
+   "lightRaster": "keep on (spotlight)",
+   "paint": {
+    "fill-color": "#05081a",
+    "fill-opacity": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlBirdRiskRising"
+      ],
+      true
+     ],
+     0.0,
+     0.7
+    ]
+   },
+   "id": "hlBirdRiskRising",
+   "title": "Fall migration risk rising",
+   "dateChip": "Highlight",
+   "source": "See FINDINGS.md",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlBirdRiskRising"
+      ],
+      true
+     ],
+     "#f2a541",
+     "rgba(0,0,0,0)"
+    ],
+    "line-width": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlBirdRiskRising"
+      ],
+      true
+     ],
+     1.6,
+     0
+    ]
+   }
+  },
+  "hlHotAndBright": {
+   "kind": "highlight",
+   "property": "hlHotAndBright",
+   "legend": [
+    {
+     "color": "#f2a541",
+     "label": "Hottest and brightest fifth (outlined; light shows through)"
+    },
+    {
+     "color": "rgba(11,16,38,0.55)",
+     "label": "Other tracts (darkened)"
+    }
+   ],
+   "lightRaster": "keep on (spotlight)",
+   "paint": {
+    "fill-color": "#05081a",
+    "fill-opacity": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlHotAndBright"
+      ],
+      true
+     ],
+     0.0,
+     0.7
+    ]
+   },
+   "id": "hlHotAndBright",
+   "title": "Hottest and brightest fifth",
+   "dateChip": "Highlight",
+   "source": "See FINDINGS.md",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlHotAndBright"
+      ],
+      true
+     ],
+     "#f2a541",
+     "rgba(0,0,0,0)"
+    ],
+    "line-width": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlHotAndBright"
+      ],
+      true
+     ],
+     1.6,
+     0
+    ]
+   }
+  },
+  "hlCommercialBrightened": {
+   "kind": "highlight",
+   "property": "hlCommercialBrightened",
+   "legend": [
+    {
+     "color": "#f2a541",
+     "label": "Mostly commercial and >10% brighter (outlined; light shows through)"
+    },
+    {
+     "color": "rgba(11,16,38,0.55)",
+     "label": "Other tracts (darkened)"
+    }
+   ],
+   "lightRaster": "keep on (spotlight)",
+   "paint": {
+    "fill-color": "#05081a",
+    "fill-opacity": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlCommercialBrightened"
+      ],
+      true
+     ],
+     0.0,
+     0.7
+    ]
+   },
+   "id": "hlCommercialBrightened",
+   "title": "Mostly commercial and >10% brighter",
+   "dateChip": "Highlight",
+   "source": "See FINDINGS.md",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlCommercialBrightened"
+      ],
+      true
+     ],
+     "#f2a541",
+     "rgba(0,0,0,0)"
+    ],
+    "line-width": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlCommercialBrightened"
+      ],
+      true
+     ],
+     1.6,
+     0
+    ]
+   }
+  },
+  "hlGroundChangedBrightened": {
+   "kind": "highlight",
+   "property": "hlGroundChangedBrightened",
+   "legend": [
+    {
+     "color": "#f2a541",
+     "label": "Ground rebuilt (AI) and >10% brighter (outlined; light shows through)"
+    },
+    {
+     "color": "rgba(11,16,38,0.55)",
+     "label": "Other tracts (darkened)"
+    }
+   ],
+   "lightRaster": "keep on (spotlight)",
+   "paint": {
+    "fill-color": "#05081a",
+    "fill-opacity": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlGroundChangedBrightened"
+      ],
+      true
+     ],
+     0.0,
+     0.7
+    ]
+   },
+   "id": "hlGroundChangedBrightened",
+   "title": "Ground rebuilt (AI) and >10% brighter",
+   "dateChip": "Highlight",
+   "source": "See FINDINGS.md",
+   "url": "/data/real/tract_analysis.geojson",
+   "type": "fill",
+   "outline": {
+    "line-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlGroundChangedBrightened"
+      ],
+      true
+     ],
+     "#f2a541",
+     "rgba(0,0,0,0)"
+    ],
+    "line-width": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlGroundChangedBrightened"
+      ],
+      true
+     ],
+     1.6,
+     0
+    ]
+   }
+  },
+  "parks_light": {
+   "id": "parks_light",
+   "title": "Light change in large parks, 2013 → 2025",
+   "dateChip": "Then 2013 · Now 2025",
+   "source": "NYC Parks + VNP46A2; eBird via GBIF",
+   "url": "/data/real/parks_light.geojson",
+   "type": "fill",
+   "kind": "diverging",
+   "property": "changePct",
+   "breaks": [
+    -25,
+    -10,
+    10,
+    25
+   ],
+   "colors": [
+    "#6da7ec",
+    "#256abf",
+    "#383835",
+    "#a33232",
+    "#f28b86"
+   ],
+   "legend": [
+    {
+     "color": "#6da7ec",
+     "label": "25%+ dimmer"
+    },
+    {
+     "color": "#256abf",
+     "label": "10–25% dimmer"
+    },
+    {
+     "color": "#383835",
+     "label": "Within ±10%"
+    },
+    {
+     "color": "#a33232",
+     "label": "10–25% brighter"
+    },
+    {
+     "color": "#f28b86",
+     "label": "25%+ brighter"
+    },
+    {
+     "color": "#f2a541",
+     "label": "Outline: important stopover that brightened"
+    }
+   ],
+   "paint": {
+    "fill-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "changePct"
+      ],
+      null
+     ],
+     "#22263a",
+     [
+      "step",
+      [
+       "get",
+       "changePct"
+      ],
+      "#6da7ec",
+      -25,
+      "#256abf",
+      -10,
+      "#383835",
+      10,
+      "#a33232",
+      25,
+      "#f28b86"
+     ]
+    ],
+    "fill-opacity": 0.9
+   },
+   "outline": {
+    "line-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlStopoverBrightened"
+      ],
+      true
+     ],
+     "#f2a541",
+     "#0b1026"
+    ],
+    "line-width": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "hlStopoverBrightened"
+      ],
+      true
+     ],
+     3,
+     0.5
+    ]
+   },
+   "lightRaster": "keep on at ~0.5"
+  },
+  "linknyc_kiosks": {
+   "id": "linknyc_kiosks",
+   "title": "LinkNYC ad kiosks (lit digital screens)",
+   "dateChip": "Now · live kiosks",
+   "source": "NYC Open Data (LinkNYC Kiosk Locations)",
+   "url": "/data/real/linknyc_kiosks.geojson",
+   "type": "circle",
+   "kind": "points",
+   "lightRaster": "keep on",
+   "legend": [
+    {
+     "color": "#fff3c4",
+     "label": "Kiosk (2 digital ad screens)"
+    }
+   ],
+   "paint": {
+    "circle-color": "#fff3c4",
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     10,
+     1.5,
+     14,
+     4
+    ],
+    "circle-stroke-color": "#0b1026",
+    "circle-stroke-width": 0.5,
+    "circle-opacity": 0.9
+   }
+  },
+  "light_complaints": {
+   "id": "light_complaints",
+   "title": "311 light complaints (2013 vs 2025)",
+   "dateChip": "Then 2013 · Now 2025",
+   "source": "NYC 311 Service Requests",
+   "url": "/data/real/light_complaints.geojson",
+   "type": "circle",
+   "kind": "points-unique",
+   "lightRaster": "keep on",
+   "filterByYear": [
+    "==",
+    [
+     "get",
+     "year"
+    ],
+    2025
+   ],
+   "legend": [
+    {
+     "color": "#d95926",
+     "label": "Light trespass (light shining onto a building)"
+    },
+    {
+     "color": "#3987e5",
+     "label": "Street light on in daytime (dayburning)"
+    }
+   ],
+   "paint": {
+    "circle-color": [
+     "match",
+     [
+      "get",
+      "type"
+     ],
+     "light_trespass",
+     "#d95926",
+     "dayburning",
+     "#3987e5",
+     "#5a5a55"
+    ],
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     10,
+     2.5,
+     15,
+     6
+    ],
+    "circle-stroke-color": "#0b1026",
+    "circle-stroke-width": 0.8,
+    "circle-opacity": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     11,
+     0,
+     12,
+     0.95
+    ]
+   },
+   "heatmap": {
+    "type": "heatmap",
+    "maxzoom": 12.5,
+    "filter": [
+     "==",
+     [
+      "get",
+      "type"
+     ],
+     "light_trespass"
+    ],
+    "paint": {
+     "heatmap-radius": [
+      "interpolate",
+      [
+       "linear"
+      ],
+      [
+       "zoom"
+      ],
+      9,
+      8,
+      12,
+      20
+     ],
+     "heatmap-intensity": [
+      "interpolate",
+      [
+       "linear"
+      ],
+      [
+       "zoom"
+      ],
+      9,
+      0.8,
+      12,
+      1.6
+     ],
+     "heatmap-color": [
+      "interpolate",
+      [
+       "linear"
+      ],
+      [
+       "heatmap-density"
+      ],
+      0,
+      "rgba(0,0,0,0)",
+      0.2,
+      "#6b2a2a",
+      0.5,
+      "#a33232",
+      0.8,
+      "#d95926",
+      1,
+      "#fff3c4"
+     ],
+     "heatmap-opacity": [
+      "interpolate",
+      [
+       "linear"
+      ],
+      [
+       "zoom"
+      ],
+      11,
+      0.85,
+      12.5,
+      0
+     ]
+    }
+   },
+   "note": "Use the heatmap at city zoom (fades out by z12.5) and the points at street zoom; filter year 2013 or 2025 with filterByYear."
+  },
+  "buildings_energy": {
+   "id": "buildings_energy",
+   "title": "Large buildings' electricity use (LL84, 2024)",
+   "dateChip": "Now · report year 2024",
+   "source": "NYC LL84 Energy and Water Data Disclosure",
+   "url": "/data/real/buildings_energy.geojson",
+   "type": "circle",
+   "kind": "points-graduated-unique",
+   "lightRaster": "keep on at ~0.5",
+   "legend": [
+    {
+     "color": "#3987e5",
+     "label": "Office"
+    },
+    {
+     "color": "#d95926",
+     "label": "Residential"
+    },
+    {
+     "color": "#199e70",
+     "label": "Retail and hotel"
+    },
+    {
+     "color": "#5a5a55",
+     "label": "Other (industrial, schools, hospitals…)"
+    },
+    {
+     "size": 2,
+     "label": "< 0.3 GWh"
+    },
+    {
+     "size": 4,
+     "label": "0.3–2.0 GWh"
+    },
+    {
+     "size": 7,
+     "label": "2.0–13 GWh"
+    },
+    {
+     "size": 11,
+     "label": "> 13 GWh"
+    }
+   ],
+   "paint": {
+    "circle-color": [
+     "match",
+     [
+      "get",
+      "use"
+     ],
+     "Office",
+     "#3987e5",
+     "Residential",
+     "#d95926",
+     [
+      "Retail",
+      "Hotel"
+     ],
+     "#199e70",
+     "#5a5a55"
+    ],
+    "circle-radius": [
+     "step",
+     [
+      "get",
+      "kwh"
+     ],
+     2,
+     345627,
+     4,
+     2011532,
+     7,
+     13126729,
+     11
+    ],
+    "circle-stroke-color": "#0b1026",
+    "circle-stroke-width": 0.6,
+    "circle-opacity": 0.85
+   },
+   "layout": {
+    "circle-sort-key": [
+     "get",
+     "kwh"
+    ]
+   },
+   "note": "Size = electricity (graduated symbols), color = building use (unique values). Whole-building electricity, not outdoor lighting."
+  }
+ },
+ "thenNow": {
+  "light": {
+   "id": "light",
+   "title": "Nighttime light (tract mean)",
+   "url": "/data/real/tract_analysis.geojson",
+   "units": "nW/cm²/sr",
+   "source": "NASA VIIRS",
+   "breaks": [
+    47.4,
+    58.96,
+    70.74,
+    89.6
+   ],
+   "colors": [
+    "#3b2a5a",
+    "#7a3f3a",
+    "#b5651d",
+    "#f2a541",
+    "#fff3c4"
+   ],
+   "legend": [
+    {
+     "color": "#3b2a5a",
+     "label": "2.9 – 47"
+    },
+    {
+     "color": "#7a3f3a",
+     "label": "47 – 59"
+    },
+    {
+     "color": "#b5651d",
+     "label": "59 – 71"
+    },
+    {
+     "color": "#f2a541",
+     "label": "71 – 90"
+    },
+    {
+     "color": "#fff3c4",
+     "label": "90 – 409"
+    }
+   ],
+   "then": {
+    "period": "Apr–Oct 2013",
+    "dateChip": "Then · 2013 (Apr–Oct 2013)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "at",
+        0,
+        [
+         "get",
+         "light"
+        ]
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "at",
+        0,
+        [
+         "get",
+         "light"
+        ]
+       ],
+       "#3b2a5a",
+       47.4,
+       "#7a3f3a",
+       58.96,
+       "#b5651d",
+       70.74,
+       "#f2a541",
+       89.6,
+       "#fff3c4"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 62.7,
+    "exact": true,
+    "slot": 2013
+   },
+   "now": {
+    "period": "Apr–Oct 2025",
+    "dateChip": "Now · 2025 (Apr–Oct 2025)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "at",
+        12,
+        [
+         "get",
+         "light"
+        ]
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "at",
+        12,
+        [
+         "get",
+         "light"
+        ]
+       ],
+       "#3b2a5a",
+       47.4,
+       "#7a3f3a",
+       58.96,
+       "#b5651d",
+       70.74,
+       "#f2a541",
+       89.6,
+       "#fff3c4"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 67.4,
+    "exact": true,
+    "slot": 2025
+   },
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide while shown",
+   "timeline": {
+    "markers": [
+     {
+      "year": 2013,
+      "label": "2013",
+      "kind": "data",
+      "exact": true
+     },
+     {
+      "year": 2014,
+      "label": "2014",
+      "kind": "data",
+      "exact": true
+     },
+     {
+      "year": 2015,
+      "label": "2015",
+      "kind": "data",
+      "exact": true
+     },
+     {
+      "year": 2016,
+      "label": "2016",
+      "kind": "data",
+      "exact": true
+     },
+     {
+      "year": 2017,
+      "label": "2017",
+      "kind": "data",
+      "exact": true
+     },
+     {
+      "year": 2018,
+      "label": "2018",
+      "kind": "data",
+      "exact": true
+     },
+     {
+      "year": 2019,
+      "label": "2019",
+      "kind": "data",
+      "exact": true
+     },
+     {
+      "year": 2020,
+      "label": "2020",
+      "kind": "data",
+      "exact": true
+     },
+     {
+      "year": 2021,
+      "label": "2021",
+      "kind": "data",
+      "exact": true
+     },
+     {
+      "year": 2022,
+      "label": "2022",
+      "kind": "data",
+      "exact": true
+     },
+     {
+      "year": 2023,
+      "label": "2023",
+      "kind": "data",
+      "exact": true
+     },
+     {
+      "year": 2024,
+      "label": "2024",
+      "kind": "data",
+      "exact": true
+     },
+     {
+      "year": 2025,
+      "label": "2025",
+      "kind": "data",
+      "exact": true
+     }
+    ],
+    "holdYears": [],
+    "segments": [],
+    "switchYear": null
+   }
+  },
+  "population_density": {
+   "id": "population_density",
+   "title": "Population density",
+   "url": "/data/real/tract_analysis.geojson",
+   "units": "people/km²",
+   "source": "ACS via Living Atlas",
+   "breaks": [
+    7617.8,
+    13301.8,
+    19878.2,
+    29596.6
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "0.00 – 7,618"
+    },
+    {
+     "color": "#256abf",
+     "label": "7,618 – 13,302"
+    },
+    {
+     "color": "#3987e5",
+     "label": "13,302 – 19,878"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "19,878 – 29,597"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "29,597 – 112,956"
+    }
+   ],
+   "then": {
+    "period": "ACS 2010–14",
+    "dateChip": "Then · ≈2013 (ACS 2010–14)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "popDensity2014"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "popDensity2014"
+       ],
+       "#184f95",
+       7617.8,
+       "#256abf",
+       13301.8,
+       "#3987e5",
+       19878.2,
+       "#6da7ec",
+       29596.6,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 16347.0,
+    "exact": false,
+    "slot": 2013,
+    "dateNote": "ACS 5-year survey 2010–14 (midpoint 2012)"
+   },
+   "now": {
+    "period": "ACS 2020–24",
+    "dateChip": "Now · ≈2025 (ACS 2020–24)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "popDensity2024"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "popDensity2024"
+       ],
+       "#184f95",
+       7617.8,
+       "#256abf",
+       13301.8,
+       "#3987e5",
+       19878.2,
+       "#6da7ec",
+       29596.6,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 16455.5,
+    "exact": false,
+    "slot": 2025,
+    "dateNote": "ACS 5-year survey 2020–24 (midpoint 2022); latest available"
+   },
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide while shown (or 0.2)",
+   "timeline": {
+    "markers": [
+     {
+      "year": 2013,
+      "label": "≈2013 · ACS 2010–14",
+      "kind": "data",
+      "side": "then",
+      "exact": false
+     },
+     {
+      "year": 2025,
+      "label": "≈2025 · ACS 2020–24",
+      "kind": "data",
+      "side": "now",
+      "exact": false
+     }
+    ],
+    "holdYears": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "segments": [
+     {
+      "from": 2013,
+      "to": 2018,
+      "side": "then"
+     },
+     {
+      "from": 2019,
+      "to": 2025,
+      "side": "now"
+     }
+    ],
+    "switchYear": 2019
+   }
+  },
+  "income": {
+   "id": "income",
+   "title": "Median household income (2024 $)",
+   "url": "/data/real/tract_analysis.geojson",
+   "units": "USD",
+   "source": "ACS via Living Atlas",
+   "breaks": [
+    50338.8,
+    68790.8,
+    86414.0,
+    110809.4
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "$11,094 – $50,339"
+    },
+    {
+     "color": "#256abf",
+     "label": "$50,339 – $68,791"
+    },
+    {
+     "color": "#3987e5",
+     "label": "$68,791 – $86,414"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "$86,414 – $110,809"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "$110,809 – $331,266"
+    }
+   ],
+   "then": {
+    "period": "ACS 2010–14",
+    "dateChip": "Then · ≈2013 (ACS 2010–14)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "medianIncome2014Real"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "medianIncome2014Real"
+       ],
+       "#184f95",
+       50338.8,
+       "#256abf",
+       68790.8,
+       "#3987e5",
+       86414.0,
+       "#6da7ec",
+       110809.4,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 71397.0,
+    "exact": false,
+    "slot": 2013,
+    "dateNote": "ACS 2010–14, in 2024 dollars"
+   },
+   "now": {
+    "period": "ACS 2020–24",
+    "dateChip": "Now · ≈2025 (ACS 2020–24)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "medianIncome"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "medianIncome"
+       ],
+       "#184f95",
+       50338.8,
+       "#256abf",
+       68790.8,
+       "#3987e5",
+       86414.0,
+       "#6da7ec",
+       110809.4,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 82676.0,
+    "exact": false,
+    "slot": 2025,
+    "dateNote": "ACS 2020–24; latest available"
+   },
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide while shown (or 0.2)",
+   "timeline": {
+    "markers": [
+     {
+      "year": 2013,
+      "label": "≈2013 · ACS 2010–14",
+      "kind": "data",
+      "side": "then",
+      "exact": false
+     },
+     {
+      "year": 2025,
+      "label": "≈2025 · ACS 2020–24",
+      "kind": "data",
+      "side": "now",
+      "exact": false
+     }
+    ],
+    "holdYears": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "segments": [
+     {
+      "from": 2013,
+      "to": 2018,
+      "side": "then"
+     },
+     {
+      "from": 2019,
+      "to": 2025,
+      "side": "now"
+     }
+    ],
+    "switchYear": 2019
+   }
+  },
+  "poverty": {
+   "id": "poverty",
+   "title": "Poverty rate",
+   "url": "/data/real/tract_analysis.geojson",
+   "units": "%",
+   "source": "ACS via Living Atlas",
+   "breaks": [
+    7.6,
+    12.3,
+    18.6,
+    28.5
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "0.00 – 7.6"
+    },
+    {
+     "color": "#256abf",
+     "label": "7.6 – 12"
+    },
+    {
+     "color": "#3987e5",
+     "label": "12 – 19"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "19 – 28"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "28 – 100"
+    }
+   ],
+   "then": {
+    "period": "ACS 2010–14",
+    "dateChip": "Then · ≈2013 (ACS 2010–14)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "povertyPct2014"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "povertyPct2014"
+       ],
+       "#184f95",
+       7.6,
+       "#256abf",
+       12.3,
+       "#3987e5",
+       18.6,
+       "#6da7ec",
+       28.5,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 16.6,
+    "exact": false,
+    "slot": 2013,
+    "dateNote": "ACS 2010–14"
+   },
+   "now": {
+    "period": "ACS 2020–24",
+    "dateChip": "Now · ≈2025 (ACS 2020–24)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "povertyPct"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "povertyPct"
+       ],
+       "#184f95",
+       7.6,
+       "#256abf",
+       12.3,
+       "#3987e5",
+       18.6,
+       "#6da7ec",
+       28.5,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 14.2,
+    "exact": false,
+    "slot": 2025,
+    "dateNote": "ACS 2020–24; latest available"
+   },
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide while shown (or 0.2)",
+   "timeline": {
+    "markers": [
+     {
+      "year": 2013,
+      "label": "≈2013 · ACS 2010–14",
+      "kind": "data",
+      "side": "then",
+      "exact": false
+     },
+     {
+      "year": 2025,
+      "label": "≈2025 · ACS 2020–24",
+      "kind": "data",
+      "side": "now",
+      "exact": false
+     }
+    ],
+    "holdYears": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "segments": [
+     {
+      "from": 2013,
+      "to": 2018,
+      "side": "then"
+     },
+     {
+      "from": 2019,
+      "to": 2025,
+      "side": "now"
+     }
+    ],
+    "switchYear": 2019
+   }
+  },
+  "short_sleep": {
+   "id": "short_sleep",
+   "title": "Adults sleeping < 7 hours",
+   "url": "/data/real/tract_analysis.geojson",
+   "units": "%",
+   "source": "CDC (model-based)",
+   "breaks": [
+    35.6,
+    38.9,
+    42.3,
+    45.3
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "24 – 36"
+    },
+    {
+     "color": "#256abf",
+     "label": "36 – 39"
+    },
+    {
+     "color": "#3987e5",
+     "label": "39 – 42"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "42 – 45"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "45 – 55"
+    }
+   ],
+   "then": {
+    "period": "500 Cities (2014)",
+    "dateChip": "Then · ≈2013 (500 Cities (2014))",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "shortSleepPct2014"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "shortSleepPct2014"
+       ],
+       "#184f95",
+       35.6,
+       "#256abf",
+       38.9,
+       "#3987e5",
+       42.3,
+       "#6da7ec",
+       45.3,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 41.8,
+    "exact": false,
+    "slot": 2013,
+    "dateNote": "CDC 500 Cities, survey year 2014"
+   },
+   "now": {
+    "period": "PLACES 2025 release",
+    "dateChip": "Now · ≈2025 (PLACES 2025 release)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "shortSleepPct2025"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "shortSleepPct2025"
+       ],
+       "#184f95",
+       35.6,
+       "#256abf",
+       38.9,
+       "#3987e5",
+       42.3,
+       "#6da7ec",
+       45.3,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 39.7,
+    "exact": false,
+    "slot": 2025,
+    "dateNote": "CDC PLACES 2025 release (survey year 2023)"
+   },
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide while shown (or 0.2)",
+   "note": "CDC model-based estimates; Explore only.",
+   "timeline": {
+    "markers": [
+     {
+      "year": 2013,
+      "label": "≈2013 · 500 Cities (2014)",
+      "kind": "data",
+      "side": "then",
+      "exact": false
+     },
+     {
+      "year": 2025,
+      "label": "≈2025 · PLACES 2025 release",
+      "kind": "data",
+      "side": "now",
+      "exact": false
+     }
+    ],
+    "holdYears": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "segments": [
+     {
+      "from": 2013,
+      "to": 2018,
+      "side": "then"
+     },
+     {
+      "from": 2019,
+      "to": 2025,
+      "side": "now"
+     }
+    ],
+    "switchYear": 2019
+   }
+  },
+  "mental_distress": {
+   "id": "mental_distress",
+   "title": "Frequent mental distress",
+   "url": "/data/real/tract_analysis.geojson",
+   "units": "%",
+   "source": "CDC (model-based)",
+   "breaks": [
+    11.4,
+    13.2,
+    14.9,
+    16.6
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "5.8 – 11"
+    },
+    {
+     "color": "#256abf",
+     "label": "11 – 13"
+    },
+    {
+     "color": "#3987e5",
+     "label": "13 – 15"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "15 – 17"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "17 – 29"
+    }
+   ],
+   "then": {
+    "period": "500 Cities (2014)",
+    "dateChip": "Then · ≈2013 (500 Cities (2014))",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "mentalDistressPct2014"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "mentalDistressPct2014"
+       ],
+       "#184f95",
+       11.4,
+       "#256abf",
+       13.2,
+       "#3987e5",
+       14.9,
+       "#6da7ec",
+       16.6,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 12.4,
+    "exact": false,
+    "slot": 2013,
+    "dateNote": "CDC 500 Cities, survey year 2014"
+   },
+   "now": {
+    "period": "PLACES 2025 release",
+    "dateChip": "Now · ≈2025 (PLACES 2025 release)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "mentalDistressPct2025"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "mentalDistressPct2025"
+       ],
+       "#184f95",
+       11.4,
+       "#256abf",
+       13.2,
+       "#3987e5",
+       14.9,
+       "#6da7ec",
+       16.6,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 15.2,
+    "exact": false,
+    "slot": 2025,
+    "dateNote": "CDC PLACES 2025 release (survey year 2023)"
+   },
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide while shown (or 0.2)",
+   "note": "CDC model-based estimates; Explore only.",
+   "timeline": {
+    "markers": [
+     {
+      "year": 2013,
+      "label": "≈2013 · 500 Cities (2014)",
+      "kind": "data",
+      "side": "then",
+      "exact": false
+     },
+     {
+      "year": 2025,
+      "label": "≈2025 · PLACES 2025 release",
+      "kind": "data",
+      "side": "now",
+      "exact": false
+     }
+    ],
+    "holdYears": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "segments": [
+     {
+      "from": 2013,
+      "to": 2018,
+      "side": "then"
+     },
+     {
+      "from": 2019,
+      "to": 2025,
+      "side": "now"
+     }
+    ],
+    "switchYear": 2019
+   }
+  },
+  "night_crime": {
+   "id": "night_crime",
+   "title": "Night felonies per 1,000 residents (Explore)",
+   "url": "/data/real/tract_analysis.geojson",
+   "units": "per 1,000",
+   "source": "NYPD",
+   "breaks": [
+    2.9,
+    4.8,
+    6.9,
+    10.4
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "0.00 – 2.9"
+    },
+    {
+     "color": "#256abf",
+     "label": "2.9 – 4.8"
+    },
+    {
+     "color": "#3987e5",
+     "label": "4.8 – 6.9"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "6.9 – 10"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "10 – 191"
+    }
+   ],
+   "then": {
+    "period": "2013",
+    "dateChip": "Then · 2013",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "nightFelonyRatePer1k2013"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "nightFelonyRatePer1k2013"
+       ],
+       "#184f95",
+       2.9,
+       "#256abf",
+       4.8,
+       "#3987e5",
+       6.9,
+       "#6da7ec",
+       10.4,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 5.5,
+    "exact": true,
+    "slot": 2013
+   },
+   "now": {
+    "period": "2025",
+    "dateChip": "Now · 2025",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "nightFelonyRatePer1k2025"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "nightFelonyRatePer1k2025"
+       ],
+       "#184f95",
+       2.9,
+       "#256abf",
+       4.8,
+       "#3987e5",
+       6.9,
+       "#6da7ec",
+       10.4,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 6.0,
+    "exact": true,
+    "slot": 2025
+   },
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide while shown (or 0.2)",
+   "note": "Explore only; overlap, not a safety effect.",
+   "timeline": {
+    "markers": [
+     {
+      "year": 2013,
+      "label": "2013 · 2013",
+      "kind": "data",
+      "side": "then",
+      "exact": true
+     },
+     {
+      "year": 2025,
+      "label": "2025 · 2025",
+      "kind": "data",
+      "side": "now",
+      "exact": true
+     }
+    ],
+    "holdYears": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "segments": [
+     {
+      "from": 2013,
+      "to": 2018,
+      "side": "then"
+     },
+     {
+      "from": 2019,
+      "to": 2025,
+      "side": "now"
+     }
+    ],
+    "switchYear": 2019
+   }
+  },
+  "light_trespass": {
+   "id": "light_trespass",
+   "title": "311 light-trespass complaints per 10,000 residents",
+   "url": "/data/real/tract_analysis.geojson",
+   "units": "per 10,000",
+   "source": "NYC 311",
+   "breaks": [
+    0.01,
+    1,
+    3,
+    6
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "None"
+    },
+    {
+     "color": "#256abf",
+     "label": "Under 1"
+    },
+    {
+     "color": "#3987e5",
+     "label": "1–3"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "3–6"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "6+"
+    }
+   ],
+   "then": {
+    "period": "2013",
+    "dateChip": "Then · 2013",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "lightTrespassPer10k2013"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "lightTrespassPer10k2013"
+       ],
+       "#184f95",
+       0.01,
+       "#256abf",
+       1,
+       "#3987e5",
+       3,
+       "#6da7ec",
+       6,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 0.0,
+    "exact": true,
+    "slot": 2013
+   },
+   "now": {
+    "period": "2025",
+    "dateChip": "Now · 2025",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "lightTrespassPer10k2025"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "lightTrespassPer10k2025"
+       ],
+       "#184f95",
+       0.01,
+       "#256abf",
+       1,
+       "#3987e5",
+       3,
+       "#6da7ec",
+       6,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 0.0,
+    "exact": true,
+    "slot": 2025
+   },
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide while shown (or 0.2)",
+   "note": "Pair with the light_complaints point layer filtered to the same year.",
+   "timeline": {
+    "markers": [
+     {
+      "year": 2013,
+      "label": "2013 · 2013",
+      "kind": "data",
+      "side": "then",
+      "exact": true
+     },
+     {
+      "year": 2025,
+      "label": "2025 · 2025",
+      "kind": "data",
+      "side": "now",
+      "exact": true
+     }
+    ],
+    "holdYears": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "segments": [
+     {
+      "from": 2013,
+      "to": 2018,
+      "side": "then"
+     },
+     {
+      "from": 2019,
+      "to": 2025,
+      "side": "now"
+     }
+    ],
+    "switchYear": 2019
+   }
+  },
+  "vegetation": {
+   "id": "vegetation",
+   "title": "Vegetation (summer NDVI)",
+   "url": "/data/real/tract_analysis.geojson",
+   "units": "NDVI",
+   "source": "Landsat 8",
+   "breaks": [
+    0.182,
+    0.23,
+    0.282,
+    0.375
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "0.06 – 0.18"
+    },
+    {
+     "color": "#256abf",
+     "label": "0.18 – 0.23"
+    },
+    {
+     "color": "#3987e5",
+     "label": "0.23 – 0.28"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "0.28 – 0.38"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "0.38 – 0.80"
+    }
+   ],
+   "then": {
+    "period": "Jun–Aug 2013",
+    "dateChip": "Then · 2013 (Jun–Aug 2013)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "ndvi2013"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "ndvi2013"
+       ],
+       "#184f95",
+       0.182,
+       "#256abf",
+       0.23,
+       "#3987e5",
+       0.282,
+       "#6da7ec",
+       0.375,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 0.253,
+    "exact": true,
+    "slot": 2013
+   },
+   "now": {
+    "period": "Jun–Aug 2025",
+    "dateChip": "Now · 2025 (Jun–Aug 2025)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "ndvi2025"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "ndvi2025"
+       ],
+       "#184f95",
+       0.182,
+       "#256abf",
+       0.23,
+       "#3987e5",
+       0.282,
+       "#6da7ec",
+       0.375,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 0.253,
+    "exact": true,
+    "slot": 2025
+   },
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide while shown (or 0.2)",
+   "timeline": {
+    "markers": [
+     {
+      "year": 2013,
+      "label": "2013 · Jun–Aug 2013",
+      "kind": "data",
+      "side": "then",
+      "exact": true
+     },
+     {
+      "year": 2025,
+      "label": "2025 · Jun–Aug 2025",
+      "kind": "data",
+      "side": "now",
+      "exact": true
+     }
+    ],
+    "holdYears": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "segments": [
+     {
+      "from": 2013,
+      "to": 2018,
+      "side": "then"
+     },
+     {
+      "from": 2019,
+      "to": 2025,
+      "side": "now"
+     }
+    ],
+    "switchYear": 2019
+   }
+  },
+  "heat": {
+   "id": "heat",
+   "title": "Summer surface temperature",
+   "url": "/data/real/tract_analysis.geojson",
+   "units": "°C",
+   "source": "Landsat 8",
+   "breaks": [
+    35.8,
+    37.1,
+    38.2,
+    39.3
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "25 – 36"
+    },
+    {
+     "color": "#256abf",
+     "label": "36 – 37"
+    },
+    {
+     "color": "#3987e5",
+     "label": "37 – 38"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "38 – 39"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "39 – 46"
+    }
+   ],
+   "then": {
+    "period": "Jun–Aug 2013",
+    "dateChip": "Then · 2013 (Jun–Aug 2013)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "lst2013"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "lst2013"
+       ],
+       "#184f95",
+       35.8,
+       "#256abf",
+       37.1,
+       "#3987e5",
+       38.2,
+       "#6da7ec",
+       39.3,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 38.6,
+    "exact": true,
+    "slot": 2013
+   },
+   "now": {
+    "period": "Jun–Aug 2025",
+    "dateChip": "Now · 2025 (Jun–Aug 2025)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "lst2025"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "lst2025"
+       ],
+       "#184f95",
+       35.8,
+       "#256abf",
+       37.1,
+       "#3987e5",
+       38.2,
+       "#6da7ec",
+       39.3,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 36.7,
+    "exact": true,
+    "slot": 2025
+   },
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide while shown (or 0.2)",
+   "note": "Then/Now difference is mostly the weather of those two summers; compare places within a year, not the city across years.",
+   "timeline": {
+    "markers": [
+     {
+      "year": 2013,
+      "label": "2013 · Jun–Aug 2013",
+      "kind": "data",
+      "side": "then",
+      "exact": true
+     },
+     {
+      "year": 2025,
+      "label": "2025 · Jun–Aug 2025",
+      "kind": "data",
+      "side": "now",
+      "exact": true
+     }
+    ],
+    "holdYears": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "segments": [
+     {
+      "from": 2013,
+      "to": 2018,
+      "side": "then"
+     },
+     {
+      "from": 2019,
+      "to": 2025,
+      "side": "now"
+     }
+    ],
+    "switchYear": 2019
+   }
+  },
+  "water_light": {
+   "id": "water_light",
+   "title": "Light on adjacent water",
+   "url": "/data/real/tract_analysis.geojson",
+   "units": "nW/cm²/sr",
+   "source": "VIIRS × JRC water",
+   "breaks": [
+    23.8,
+    39.2,
+    54.6,
+    73.7
+   ],
+   "colors": [
+    "#3b2a5a",
+    "#7a3f3a",
+    "#b5651d",
+    "#f2a541",
+    "#fff3c4"
+   ],
+   "legend": [
+    {
+     "color": "#3b2a5a",
+     "label": "2.9 – 24"
+    },
+    {
+     "color": "#7a3f3a",
+     "label": "24 – 39"
+    },
+    {
+     "color": "#b5651d",
+     "label": "39 – 55"
+    },
+    {
+     "color": "#f2a541",
+     "label": "55 – 74"
+    },
+    {
+     "color": "#fff3c4",
+     "label": "74 – 175"
+    }
+   ],
+   "then": {
+    "period": "Apr–Oct 2013",
+    "dateChip": "Then · 2013 (Apr–Oct 2013)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "waterLight2013"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "waterLight2013"
+       ],
+       "#3b2a5a",
+       23.8,
+       "#7a3f3a",
+       39.2,
+       "#b5651d",
+       54.6,
+       "#f2a541",
+       73.7,
+       "#fff3c4"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 44.9,
+    "exact": true,
+    "slot": 2013
+   },
+   "now": {
+    "period": "Apr–Oct 2025",
+    "dateChip": "Now · 2025 (Apr–Oct 2025)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "waterLight2025"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "waterLight2025"
+       ],
+       "#3b2a5a",
+       23.8,
+       "#7a3f3a",
+       39.2,
+       "#b5651d",
+       54.6,
+       "#f2a541",
+       73.7,
+       "#fff3c4"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 49.2,
+    "exact": true,
+    "slot": 2025
+   },
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide while shown",
+   "timeline": {
+    "markers": [
+     {
+      "year": 2013,
+      "label": "2013 · Apr–Oct 2013",
+      "kind": "data",
+      "side": "then",
+      "exact": true
+     },
+     {
+      "year": 2025,
+      "label": "2025 · Apr–Oct 2025",
+      "kind": "data",
+      "side": "now",
+      "exact": true
+     }
+    ],
+    "holdYears": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "segments": [
+     {
+      "from": 2013,
+      "to": 2018,
+      "side": "then"
+     },
+     {
+      "from": 2019,
+      "to": 2025,
+      "side": "now"
+     }
+    ],
+    "switchYear": 2019
+   }
+  },
+  "migration_fall": {
+   "id": "migration_fall",
+   "title": "Fall migration-night light",
+   "url": "/data/real/tract_analysis.geojson",
+   "units": "nW/cm²/sr",
+   "source": "NASA VIIRS",
+   "breaks": [
+    45.9,
+    57.3,
+    69.2,
+    88.8
+   ],
+   "colors": [
+    "#3b2a5a",
+    "#7a3f3a",
+    "#b5651d",
+    "#f2a541",
+    "#fff3c4"
+   ],
+   "legend": [
+    {
+     "color": "#3b2a5a",
+     "label": "2.5 – 46"
+    },
+    {
+     "color": "#7a3f3a",
+     "label": "46 – 57"
+    },
+    {
+     "color": "#b5651d",
+     "label": "57 – 69"
+    },
+    {
+     "color": "#f2a541",
+     "label": "69 – 89"
+    },
+    {
+     "color": "#fff3c4",
+     "label": "89 – 419"
+    }
+   ],
+   "then": {
+    "period": "Sep–Oct 2013",
+    "dateChip": "Then · 2013 (Sep–Oct 2013)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "fallLight2013"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "fallLight2013"
+       ],
+       "#3b2a5a",
+       45.9,
+       "#7a3f3a",
+       57.3,
+       "#b5651d",
+       69.2,
+       "#f2a541",
+       88.8,
+       "#fff3c4"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 60.6,
+    "exact": true,
+    "slot": 2013
+   },
+   "now": {
+    "period": "Sep–Oct 2025",
+    "dateChip": "Now · 2025 (Sep–Oct 2025)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "fallLight2025"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "fallLight2025"
+       ],
+       "#3b2a5a",
+       45.9,
+       "#7a3f3a",
+       57.3,
+       "#b5651d",
+       69.2,
+       "#f2a541",
+       88.8,
+       "#fff3c4"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 66.1,
+    "exact": true,
+    "slot": 2025
+   },
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide while shown",
+   "timeline": {
+    "markers": [
+     {
+      "year": 2013,
+      "label": "2013 · Sep–Oct 2013",
+      "kind": "data",
+      "side": "then",
+      "exact": true
+     },
+     {
+      "year": 2025,
+      "label": "2025 · Sep–Oct 2025",
+      "kind": "data",
+      "side": "now",
+      "exact": true
+     }
+    ],
+    "holdYears": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "segments": [
+     {
+      "from": 2013,
+      "to": 2018,
+      "side": "then"
+     },
+     {
+      "from": 2019,
+      "to": 2025,
+      "side": "now"
+     }
+    ],
+    "switchYear": 2019
+   }
+  },
+  "migration_spring": {
+   "id": "migration_spring",
+   "title": "Spring migration-night light",
+   "url": "/data/real/tract_analysis.geojson",
+   "units": "nW/cm²/sr",
+   "source": "NASA VIIRS",
+   "breaks": [
+    49.8,
+    61.5,
+    73.34,
+    92.8
+   ],
+   "colors": [
+    "#3b2a5a",
+    "#7a3f3a",
+    "#b5651d",
+    "#f2a541",
+    "#fff3c4"
+   ],
+   "legend": [
+    {
+     "color": "#3b2a5a",
+     "label": "3.0 – 50"
+    },
+    {
+     "color": "#7a3f3a",
+     "label": "50 – 62"
+    },
+    {
+     "color": "#b5651d",
+     "label": "62 – 73"
+    },
+    {
+     "color": "#f2a541",
+     "label": "73 – 93"
+    },
+    {
+     "color": "#fff3c4",
+     "label": "93 – 415"
+    }
+   ],
+   "then": {
+    "period": "Apr 15–May 31 2013",
+    "dateChip": "Then · 2013 (Apr 15–May 31 2013)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "springLight2013"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "springLight2013"
+       ],
+       "#3b2a5a",
+       49.8,
+       "#7a3f3a",
+       61.5,
+       "#b5651d",
+       73.34,
+       "#f2a541",
+       92.8,
+       "#fff3c4"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 65.7,
+    "exact": true,
+    "slot": 2013
+   },
+   "now": {
+    "period": "Apr 15–May 31 2025",
+    "dateChip": "Now · 2025 (Apr 15–May 31 2025)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "springLight2025"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "springLight2025"
+       ],
+       "#3b2a5a",
+       49.8,
+       "#7a3f3a",
+       61.5,
+       "#b5651d",
+       73.34,
+       "#f2a541",
+       92.8,
+       "#fff3c4"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 69.2,
+    "exact": true,
+    "slot": 2025
+   },
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide while shown",
+   "timeline": {
+    "markers": [
+     {
+      "year": 2013,
+      "label": "2013 · Apr 15–May 31 2013",
+      "kind": "data",
+      "side": "then",
+      "exact": true
+     },
+     {
+      "year": 2025,
+      "label": "2025 · Apr 15–May 31 2025",
+      "kind": "data",
+      "side": "now",
+      "exact": true
+     }
+    ],
+    "holdYears": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "segments": [
+     {
+      "from": 2013,
+      "to": 2018,
+      "side": "then"
+     },
+     {
+      "from": 2019,
+      "to": 2025,
+      "side": "now"
+     }
+    ],
+    "switchYear": 2019
+   }
+  },
+  "bird_risk": {
+   "id": "bird_risk",
+   "title": "Fall bird–light risk index",
+   "url": "/data/real/tract_analysis.geojson",
+   "units": "index 0–1",
+   "source": "Light × tall buildings × green",
+   "breaks": [
+    0.234,
+    0.354,
+    0.472,
+    0.622
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "0.00 – 0.23"
+    },
+    {
+     "color": "#256abf",
+     "label": "0.23 – 0.35"
+    },
+    {
+     "color": "#3987e5",
+     "label": "0.35 – 0.47"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "0.47 – 0.62"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "0.62 – 0.93"
+    }
+   ],
+   "then": {
+    "period": "Fall 2013",
+    "dateChip": "Then · ≈2013 (Fall 2013)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "birdFallIndex2013"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "birdFallIndex2013"
+       ],
+       "#184f95",
+       0.234,
+       "#256abf",
+       0.354,
+       "#3987e5",
+       0.472,
+       "#6da7ec",
+       0.622,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 0.409,
+    "exact": false,
+    "slot": 2013,
+    "dateNote": "2013 light × current buildings and green cover"
+   },
+   "now": {
+    "period": "Fall 2025",
+    "dateChip": "Now · 2025 (Fall 2025)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "birdFallIndex2025"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "birdFallIndex2025"
+       ],
+       "#184f95",
+       0.234,
+       "#256abf",
+       0.354,
+       "#3987e5",
+       0.472,
+       "#6da7ec",
+       0.622,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 0.412,
+    "exact": true,
+    "slot": 2025,
+    "dateNote": ""
+   },
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.3
+   },
+   "lightRaster": "hide while shown (or 0.2)",
+   "timeline": {
+    "markers": [
+     {
+      "year": 2013,
+      "label": "≈2013 · Fall 2013",
+      "kind": "data",
+      "side": "then",
+      "exact": false
+     },
+     {
+      "year": 2025,
+      "label": "2025 · Fall 2025",
+      "kind": "data",
+      "side": "now",
+      "exact": true
+     }
+    ],
+    "holdYears": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "segments": [
+     {
+      "from": 2013,
+      "to": 2018,
+      "side": "then"
+     },
+     {
+      "from": 2019,
+      "to": 2025,
+      "side": "now"
+     }
+    ],
+    "switchYear": 2019
+   }
+  },
+  "park_light": {
+   "id": "park_light",
+   "title": "Light in large parks",
+   "url": "/data/real/parks_light.geojson",
+   "units": "nW/cm²/sr",
+   "source": "VIIRS × NYC Parks",
+   "breaks": [
+    17.62,
+    27.44,
+    35.8,
+    48.66
+   ],
+   "colors": [
+    "#3b2a5a",
+    "#7a3f3a",
+    "#b5651d",
+    "#f2a541",
+    "#fff3c4"
+   ],
+   "legend": [
+    {
+     "color": "#3b2a5a",
+     "label": "2.9 – 18"
+    },
+    {
+     "color": "#7a3f3a",
+     "label": "18 – 27"
+    },
+    {
+     "color": "#b5651d",
+     "label": "27 – 36"
+    },
+    {
+     "color": "#f2a541",
+     "label": "36 – 49"
+    },
+    {
+     "color": "#fff3c4",
+     "label": "49 – 132"
+    }
+   ],
+   "then": {
+    "period": "Apr–Oct 2013",
+    "dateChip": "Then · 2013 (Apr–Oct 2013)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "light2013"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "light2013"
+       ],
+       "#3b2a5a",
+       17.62,
+       "#7a3f3a",
+       27.44,
+       "#b5651d",
+       35.8,
+       "#f2a541",
+       48.66,
+       "#fff3c4"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 33.3,
+    "exact": true,
+    "slot": 2013
+   },
+   "now": {
+    "period": "Apr–Oct 2025",
+    "dateChip": "Now · 2025 (Apr–Oct 2025)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "light2025"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "light2025"
+       ],
+       "#3b2a5a",
+       17.62,
+       "#7a3f3a",
+       27.44,
+       "#b5651d",
+       35.8,
+       "#f2a541",
+       48.66,
+       "#fff3c4"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 31.7,
+    "exact": true,
+    "slot": 2025
+   },
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.6
+   },
+   "lightRaster": "hide while shown",
+   "timeline": {
+    "markers": [
+     {
+      "year": 2013,
+      "label": "2013 · Apr–Oct 2013",
+      "kind": "data",
+      "side": "then",
+      "exact": true
+     },
+     {
+      "year": 2025,
+      "label": "2025 · Apr–Oct 2025",
+      "kind": "data",
+      "side": "now",
+      "exact": true
+     }
+    ],
+    "holdYears": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "segments": [
+     {
+      "from": 2013,
+      "to": 2018,
+      "side": "then"
+     },
+     {
+      "from": 2019,
+      "to": 2025,
+      "side": "now"
+     }
+    ],
+    "switchYear": 2019
+   }
+  },
+  "park_warblers": {
+   "id": "park_warblers",
+   "title": "Warbler share of bird records (spring)",
+   "url": "/data/real/parks_light.geojson",
+   "units": "% of records",
+   "source": "eBird via GBIF",
+   "breaks": [
+    3.8,
+    8.44,
+    11.66,
+    16.08
+   ],
+   "colors": [
+    "#184f95",
+    "#256abf",
+    "#3987e5",
+    "#6da7ec",
+    "#b7d3f6"
+   ],
+   "legend": [
+    {
+     "color": "#184f95",
+     "label": "0.00 – 3.8"
+    },
+    {
+     "color": "#256abf",
+     "label": "3.8 – 8.4"
+    },
+    {
+     "color": "#3987e5",
+     "label": "8.4 – 12"
+    },
+    {
+     "color": "#6da7ec",
+     "label": "12 – 16"
+    },
+    {
+     "color": "#b7d3f6",
+     "label": "16 – 34"
+    }
+   ],
+   "then": {
+    "period": "Spring 2013",
+    "dateChip": "Then · 2013 (Spring 2013)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "warblerShareSpring2013"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "warblerShareSpring2013"
+       ],
+       "#184f95",
+       3.8,
+       "#256abf",
+       8.44,
+       "#3987e5",
+       11.66,
+       "#6da7ec",
+       16.08,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 11.1,
+    "exact": true,
+    "slot": 2013
+   },
+   "now": {
+    "period": "Spring 2025",
+    "dateChip": "Now · 2025 (Spring 2025)",
+    "paint": {
+     "fill-color": [
+      "case",
+      [
+       "==",
+       [
+        "get",
+        "warblerShareSpring2025"
+       ],
+       null
+      ],
+      "#22263a",
+      [
+       "step",
+       [
+        "get",
+        "warblerShareSpring2025"
+       ],
+       "#184f95",
+       3.8,
+       "#256abf",
+       8.44,
+       "#3987e5",
+       11.66,
+       "#6da7ec",
+       16.08,
+       "#b7d3f6"
+      ]
+     ],
+     "fill-opacity": 0.85
+    },
+    "median": 9.6,
+    "exact": true,
+    "slot": 2025
+   },
+   "outline": {
+    "line-color": "#0b1026",
+    "line-width": 0.6
+   },
+   "lightRaster": "hide while shown (or 0.2)",
+   "timeline": {
+    "markers": [
+     {
+      "year": 2013,
+      "label": "2013 · Spring 2013",
+      "kind": "data",
+      "side": "then",
+      "exact": true
+     },
+     {
+      "year": 2025,
+      "label": "2025 · Spring 2025",
+      "kind": "data",
+      "side": "now",
+      "exact": true
+     }
+    ],
+    "holdYears": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "segments": [
+     {
+      "from": 2013,
+      "to": 2018,
+      "side": "then"
+     },
+     {
+      "from": 2019,
+      "to": 2025,
+      "side": "now"
+     }
+    ],
+    "switchYear": 2019
+   }
+  }
+ },
+ "timeRule": {
+  "control": "A Then/Now toggle switches the light raster AND the active overlay together: Then = light 2013 + overlay.then; Now = light 2025 + overlay.now.",
+  "yearSlider": "If the light year slider is used, years 2013–2018 show overlay.then and 2019–2025 show overlay.now; the light raster shows the exact year.",
+  "thenYears": [
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018
+  ],
+  "nowYears": [
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "dateChip": "Always show the overlay's own period (overlay.then.period / overlay.now.period) next to the light year, e.g. 'Light 2016 · Income ACS 2010–14'.",
+  "sameBreaks": "Then and Now share breaks and colors, so a color means the same value in both; never re-classify per year.",
+  "exactness": "Every comparison anchors on 2013 and 2025. exact=true -> solid glowing dot labeled '2013'/'2025'. exact=false -> glowing RING with '≈' on the same 2013/2025 slot, label shows the real period (e.g. '≈2013 · ACS 2010–14') and the tooltip shows dateNote. Never place an approximate snapshot at another year.",
+  "timelineMarkers": "Glowing dot = a year with real data for the active theme (thenNow[id].timeline.markers). Small hollow tick = a year with no new data (holdYears): the overlay keeps the last snapshot, dimmed slightly, with the chip 'No new data — showing ACS 2010–14'. A thin bar under the track shows each side's span (segments); a short pulse when the slider crosses switchYear.",
+  "layersWithoutThen": "Analyses that are already about change or about now (light_change, emerging_hotspots, local_drivers, over_lit, landscape_type, lights_out_priority, highlights) stay the same at any year."
+ },
+ "staticTimeline": {
+  "layers": [
+   "light_change",
+   "change_hotspots",
+   "emerging_hotspots",
+   "local_drivers",
+   "over_lit",
+   "landscape_type",
+   "lights_out_priority",
+   "bird_light",
+   "equity_income",
+   "equity_poverty",
+   "population_change"
+  ],
+  "display": "comparison",
+  "label": "Compares 2013 → 2025 (doesn't change with the slider)"
+ },
+ "recentContext": {
+  "layers": {
+   "buildings_energy": "LL84 report year 2024",
+   "commerce_energy": "PLUTO 26v2 (current) · LL84 2024",
+   "linknyc_kiosks": "live kiosks, Nov 2026",
+   "green_cover": "ESA WorldCover 2021",
+   "parks": "current NYC Parks inventory",
+   "landscape_type": "Satellite Embedding 2025",
+   "local_drivers": "2025 light · current PLUTO · ACS 2020–24",
+   "over_lit": "2025 light model"
+  },
+  "dateChip": "Recent · <source date>",
+  "display": "Context for 'now' only: no Then version exists; show the chip 'Recent · …' and no timeline dots."
+ }
+}
